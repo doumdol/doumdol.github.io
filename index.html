@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#fbfaf8">
 <meta name="p:domain_verify" content="83199bc5c5bbca34c683882e869c2d91"/>
 <meta property="og:type" content="website">
-<meta property="og:title" content="도움의 돌 · Stone of Help — 말씀 아트 · 전자책 · 말씀카드">
-<meta property="og:description" content="말씀이 그림이 되고, 그림이 책이 되었습니다. 1985년부터 걸어온 신앙과 SNS에 매일 올려 온 17년의 말씀 아트, 전자책 「보고 생각하며」.">
+<meta property="og:url" content="https://doumdol.com/">
+<meta property="og:title" content="도움의 돌 · Stone of Help — 말씀 아트 · 전자책">
+<meta property="og:description" content="말씀이 그림이 되고, 그림이 책이 되었습니다. 「보고 생각하며」 50쪽 무료 미리보기">
 <meta property="og:image" content="https://doumdol.com/assets/cover-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -407,8 +408,8 @@
         </div>
         <div class="hero-cover">
           <div class="cover-frame">
-            <img src="assets/cover-01.jpg" alt="보고 생각하며 1권 복음 표지">
-            <p class="cover-cap">보고 생각하며 VOL.01 · THE GOSPEL</p>
+            <img src="assets/hero-temple.jpg" alt="성전 휘장과 말씀 아트 — 도움의 돌">
+            <p class="cover-cap">STONE OF HELP · 마태복음 27:50–51</p>
           </div>
         </div>
       </div>
@@ -604,8 +605,8 @@
 <!-- 2. 하단 고정 플로팅 바 -->
 <div class="floating-bar" role="region" aria-label="빠른 이동">
   <div class="floating-inner">
-    <a class="float-btn float-sample" href="#sample">📖 50쪽 미리보기</a>
-    <a class="float-btn float-buy" href="#stores">🛒 구매처 바로가기</a>
+    <a class="float-btn float-sample" href="#sample">50쪽 미리보기</a>
+    <a class="float-btn float-buy" href="#stores">구매처 바로가기</a>
   </div>
 </div>
 
@@ -665,13 +666,44 @@
     }
     window.location.href='/flipbook/';
   }
+  function pauseFlipbookAudio(){
+    if(!frame.getAttribute('src')) return;
+    try{
+      if(frame.contentWindow){
+        if(typeof frame.contentWindow.__fbPauseAll==='function'){
+          frame.contentWindow.__fbPauseAll();
+        }
+        frame.contentWindow.postMessage({type:'FB_PAUSE_AUDIO'},'*');
+      }
+      if(frame.contentDocument){
+        frame.contentDocument.querySelectorAll('audio,video').forEach(function(m){
+          try{ if(!m.paused){ m.__fbPausedByAuto=true; m.pause(); } }catch(e){}
+        });
+      }
+    }catch(e){}
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) pauseFlipbookAudio();
+  });
+  window.addEventListener('pagehide',pauseFlipbookAudio);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting && !fsEl()){
+          pauseFlipbookAudio();
+        }
+      });
+    },{threshold:0});
+    io.observe(wrap);
+  }
   function closeFull(){
+    pauseFlipbookAudio();
     var ex=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
     if(ex){ try{ ex.call(document); }catch(e){} }
     unlockOrientation();
   }
-  document.addEventListener('fullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else unlockOrientation(); });
-  document.addEventListener('webkitfullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else unlockOrientation(); });
+  document.addEventListener('fullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else{ unlockOrientation(); pauseFlipbookAudio(); } });
+  document.addEventListener('webkitfullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else{ unlockOrientation(); pauseFlipbookAudio(); } });
   if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   if(touch) touch.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   if(titleBtn) titleBtn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });

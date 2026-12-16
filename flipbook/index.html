@@ -23,6 +23,91 @@
 		html {width: 100%;height: 100%;left: 0;top: 0;margin: 0;padding: 0;position: fixed;}
 		body {width: 100%;height: 100%;left: 0;top: 0;margin: 0;padding: 0;position: fixed;}
 	</style>
+	<script>
+	(function(){
+		var OrigAudio = window.Audio;
+		var tracked = window.__fbAudios = [];
+		if (typeof OrigAudio === 'function') {
+			window.Audio = function(src){
+				var a = arguments.length ? new OrigAudio(src) : new OrigAudio();
+				tracked.push(a);
+				return a;
+			};
+			window.Audio.prototype = OrigAudio.prototype;
+		}
+		window.__fbPauseAll = function(){
+			var list = tracked.slice();
+			try {
+				document.querySelectorAll('audio,video').forEach(function(el){
+					if (list.indexOf(el) === -1) list.push(el);
+				});
+			} catch(e){}
+			list.forEach(function(a){
+				try {
+					if (a && !a.paused) {
+						a.__fbPausedByAuto = true;
+						a.pause();
+					}
+				} catch(e){}
+			});
+		};
+		window.__fbResumeIfAutoPaused = function(){
+			var list = tracked.slice();
+			try {
+				document.querySelectorAll('audio,video').forEach(function(el){
+					if (list.indexOf(el) === -1) list.push(el);
+				});
+			} catch(e){}
+			list.forEach(function(a){
+				try {
+					if (a && a.__fbPausedByAuto && a.paused) {
+						a.__fbPausedByAuto = false;
+						var p = a.play();
+						if (p && typeof p.catch === 'function') p.catch(function(){});
+					}
+				} catch(e){}
+			});
+		};
+		document.addEventListener('visibilitychange', function(){
+			if (document.hidden) window.__fbPauseAll();
+		});
+		window.addEventListener('pagehide', window.__fbPauseAll);
+		window.addEventListener('message', function(ev){
+			if (ev && ev.data && ev.data.type === 'FB_PAUSE_AUDIO') window.__fbPauseAll();
+		});
+		var touchStartX = null, touchStartY = null;
+		document.addEventListener('touchstart', function(e){
+			if (e.touches && e.touches[0]) {
+				touchStartX = e.touches[0].clientX;
+				touchStartY = e.touches[0].clientY;
+			}
+		}, { passive: true });
+		document.addEventListener('touchend', function(e){
+			if (touchStartX === null || !e.changedTouches || !e.changedTouches[0]) return;
+			var dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
+			var dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+			touchStartX = null; touchStartY = null;
+			if (dx > 24 && dx > dy) window.__fbResumeIfAutoPaused();
+		}, { passive: true });
+		document.addEventListener('click', function(e){
+			if (e.target && e.target.closest && (
+				e.target.closest('.fbTopBar, .topBar, .bottomBar') ||
+				e.target.closest('[class*="next"], [class*="prev"], [class*="flip"], [class*="page"], canvas')
+			)) {
+				if (e.target.closest('.fbTopBar, .topBar, .bottomBar')) {
+					tracked.forEach(function(a){ if (a) a.__fbPausedByAuto = false; });
+				} else {
+					window.__fbResumeIfAutoPaused();
+				}
+			}
+		});
+		document.addEventListener('keydown', function(e){
+			if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'PageUp' || e.key === 'PageDown') {
+				window.__fbResumeIfAutoPaused();
+			}
+		});
+	})();
+	</script>
 </head>
 
 <body>
