@@ -495,7 +495,8 @@
   function innerFor(p, idx) {
     if (p.end) return endMarkup();
     return '<div class="page-inner"><img data-idx="' + idx + '" data-src="' + p.src + '"' +
-      ' alt="' + (p.alt || '') + '" width="1200" height="1500" draggable="false" decoding="async" class="pending"></div>';
+      ' alt="' + (p.alt || '') + '" width="' + (p.w || 1200) + '" height="' + (p.h || 1500) + '"' +
+      ' draggable="false" decoding="async" class="pending"></div>';
   }
 
   /* ----- lazy image loading ----- */
