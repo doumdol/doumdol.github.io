@@ -602,18 +602,32 @@
   var touch=document.getElementById('fsTouch');
   if(!frame) return;
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement;}
+  function lockLandscape(){
+    try{
+      if(screen.orientation&&typeof screen.orientation.lock==='function'){
+        var q=screen.orientation.lock('landscape');
+        if(q&&typeof q.catch==='function') q.catch(function(){});
+      }
+    }catch(e){}
+  }
   function openFull(){
     if(fsEl()) return;
     var req=frame.requestFullscreen||frame.webkitRequestFullscreen||frame.msRequestFullscreen;
     if(req){
       try{
         var p=req.call(frame);
-        if(p&&typeof p.catch==='function'){ p.catch(function(){ window.location.href='/flipbook/'; }); }
+        if(p&&typeof p.then==='function'){
+          p.then(lockLandscape,function(){ window.location.href='/flipbook/'; });
+        }else{
+          lockLandscape();
+        }
         return;
       }catch(e){}
     }
     window.location.href='/flipbook/';
   }
+  document.addEventListener('fullscreenchange',function(){ if(fsEl()===frame) lockLandscape(); });
+  document.addEventListener('webkitfullscreenchange',function(){ if(fsEl()===frame) lockLandscape(); });
   if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   if(touch) touch.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   // 키보드 접근성: 플립북 영역에서 Enter/Space는 내부 조작을 위해 그대로 둠
