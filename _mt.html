@@ -45,7 +45,7 @@ if(q.get('swipe')){
           }
         },16);
       }catch(e){log('ERR '+e);}
-    }, 2200);
+    }, parseInt(q.get('delay')||2200));
   });
 }
 </script>
