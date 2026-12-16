@@ -115,6 +115,24 @@
     .fs-btn{display:none}
     .fs-touch{display:block}
   }
+  .fs-exit{display:none}
+  #fsWrap:fullscreen, #fsWrap:-webkit-full-screen{
+    width:100vw;height:100vh;max-width:none;padding:0;background:#111;
+  }
+  #fsWrap:fullscreen iframe, #fsWrap:-webkit-full-screen iframe{
+    width:100%;height:100%;max-height:100vh;border:0;
+  }
+  #fsWrap:fullscreen .fs-btn, #fsWrap:fullscreen .fs-touch,
+  #fsWrap:-webkit-full-screen .fs-btn, #fsWrap:-webkit-full-screen .fs-touch{
+    display:none;
+  }
+  #fsWrap:fullscreen .fs-exit, #fsWrap:-webkit-full-screen .fs-exit{
+    display:inline-flex;align-items:center;gap:6px;position:fixed;top:12px;right:12px;z-index:9999;
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+    background:rgba(17,24,39,.86);color:#fff;font-size:13px;font-weight:700;cursor:pointer;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 6px 18px rgba(0,0,0,.45);
+  }
   .showcase-note{
     max-width:1280px;margin:12px auto 0;padding:0 22px;
     font-size:12.5px;color:var(--soft);letter-spacing:.01em;text-align:center;
@@ -375,10 +393,11 @@
         <a class="btn btn-ghost" href="#stores">어디서 사나요</a>
       </div>
     </div>
-    <div class="showcase-frame">
+    <div class="showcase-frame" id="fsWrap">
       <iframe id="fbFrame" src="/flipbook/" title="「보고 생각하며」 50쪽 샘플 플립북 — 바로 넘겨 보기" allow="fullscreen; autoplay" allowfullscreen loading="eager"></iframe>
       <button type="button" class="fs-btn" id="fsBtn" aria-label="플립북 전체화면으로 보기"><span class="ic" aria-hidden="true">⛶</span>전체화면으로 보기</button>
       <button type="button" class="fs-touch" id="fsTouch" aria-label="터치해서 플립북 전체화면으로 보기"><span><span aria-hidden="true">⛶</span> 터치해서 전체화면으로 보기</span></button>
+      <button type="button" class="fs-exit" id="fsExit" aria-label="전체화면 닫기">✕ 닫기</button>
     </div>
     <p class="showcase-note">책장을 넘기듯 넘겨 보세요 · PC에서는 두 면, 휴대폰에서는 한 면씩 · 설치도 회원가입도 필요 없습니다</p>
   </section>
@@ -600,10 +619,12 @@
 
 <script>
 (function(){
+  var wrap=document.getElementById('fsWrap');
   var frame=document.getElementById('fbFrame');
   var btn=document.getElementById('fsBtn');
   var touch=document.getElementById('fsTouch');
-  if(!frame) return;
+  var exitBtn=document.getElementById('fsExit');
+  if(!wrap||!frame) return;
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement;}
   function lockLandscape(){
     try{
@@ -613,12 +634,15 @@
       }
     }catch(e){}
   }
+  function unlockOrientation(){
+    try{ if(screen.orientation&&typeof screen.orientation.unlock==='function') screen.orientation.unlock(); }catch(e){}
+  }
   function openFull(){
     if(fsEl()) return;
-    var req=frame.requestFullscreen||frame.webkitRequestFullscreen||frame.msRequestFullscreen;
+    var req=wrap.requestFullscreen||wrap.webkitRequestFullscreen||wrap.msRequestFullscreen;
     if(req){
       try{
-        var p=req.call(frame);
+        var p=req.call(wrap);
         if(p&&typeof p.then==='function'){
           p.then(lockLandscape,function(){ window.location.href='/flipbook/'; });
         }else{
@@ -629,10 +653,16 @@
     }
     window.location.href='/flipbook/';
   }
-  document.addEventListener('fullscreenchange',function(){ if(fsEl()===frame) lockLandscape(); });
-  document.addEventListener('webkitfullscreenchange',function(){ if(fsEl()===frame) lockLandscape(); });
+  function closeFull(){
+    var ex=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+    if(ex){ try{ ex.call(document); }catch(e){} }
+    unlockOrientation();
+  }
+  document.addEventListener('fullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else unlockOrientation(); });
+  document.addEventListener('webkitfullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else unlockOrientation(); });
   if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   if(touch) touch.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
+  if(exitBtn) exitBtn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeFull(); });
   // 키보드 접근성: 플립북 영역에서 Enter/Space는 내부 조작을 위해 그대로 둠
 })();
 </script>
