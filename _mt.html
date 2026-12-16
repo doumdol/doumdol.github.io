@@ -19,7 +19,8 @@ if(q.get('swipe')){
     setTimeout(function(){
       try{
         var d=f.contentDocument, win=f.contentWindow;
-        var el=d.querySelector('.book');
+        var el=null, best=0;
+        Array.prototype.forEach.call(d.querySelectorAll('.book'), function(e){var r=e.getBoundingClientRect(); if(r.width*r.height>best){best=r.width*r.height; el=e;}});
         if(!el){log('NO .book element');return;}
         var r=el.getBoundingClientRect();
         var dir=q.get('swipe'); // left or right
