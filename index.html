@@ -62,6 +62,35 @@
   .nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
   @media (max-width:720px){ .nav{display:none} }
 
+  /* ---------- showcase (메인 전면 플립북) ---------- */
+  .showcase{
+    position:relative;
+    background:
+      radial-gradient(110% 70% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(180deg,#fdfcfa 0%, var(--paper-2) 100%);
+    border-bottom:1px solid var(--line);
+    padding:20px 0 26px;
+  }
+  .showcase-head{
+    max-width:1280px;margin:0 auto;padding:0 22px 14px;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .showcase-head .eyebrow{margin:0 0 8px;font-size:10.5px}
+  .showcase-head h2{margin:0;font-size:clamp(19px,2.1vw,25px);font-weight:900;letter-spacing:-.03em}
+  .showcase-head h2 span{color:var(--gold);font-family:var(--serif);font-weight:600;letter-spacing:0}
+  .showcase-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .showcase-act .btn{padding:11px 20px;font-size:13.5px}
+  .showcase-frame{max-width:1280px;margin:0 auto;padding:0 22px}
+  .showcase-frame iframe{
+    display:block;width:100%;height:clamp(460px, calc(100svh - 214px), 880px);
+    border:1px solid var(--line-strong);border-radius:2px;background:#fbfaf8;
+    box-shadow:0 34px 70px -52px rgba(28,34,48,.65);
+  }
+  .showcase-note{
+    max-width:1280px;margin:12px auto 0;padding:0 22px;
+    font-size:12.5px;color:var(--soft);letter-spacing:.01em;text-align:center;
+  }
+
   /* ---------- hero ---------- */
   .hero{
     position:relative;
@@ -115,7 +144,26 @@
     opacity:.25;z-index:-1;
   }
   @media (max-width:900px){
+    .showcase{padding:14px 0 18px}
+    .showcase-head{padding:0 16px 10px;gap:12px}
+    .showcase-frame{padding:0 12px}
+    .showcase-frame iframe{height:clamp(400px, calc(100svh - 200px), 760px)}
+    .showcase-note{padding:0 16px;font-size:12px}
     .hero-grid{grid-template-columns:1fr;gap:44px;padding-top:52px;padding-bottom:64px}
+  }
+
+  @media (max-width:760px){
+    .showcase{padding:10px 0 14px}
+    .showcase-head{padding:0 12px 10px;align-items:center;gap:10px;flex-wrap:nowrap}
+    .showcase-head .eyebrow{display:none}
+    .showcase-head h2{font-size:15.5px;line-height:1.42;letter-spacing:-.02em}
+    .showcase-head h2 span{display:none}
+    .showcase-act{flex:none}
+    .showcase-act .btn-ghost{display:none}
+    .showcase-act .btn{padding:9px 13px;font-size:12px;white-space:nowrap}
+    .showcase-frame{padding:0 8px}
+    .showcase-frame iframe{height:calc(100svh - 172px);min-height:430px}
+    .showcase-note{padding:0 12px;font-size:11.5px;margin-top:10px}
     .hero-art{max-width:420px;margin:0 auto}
   }
 
@@ -267,13 +315,31 @@
       <a href="#books">전자책</a>
       <a href="#gallery">다섯 권</a>
       <a href="#cards">말씀카드</a>
-      <a href="./flipbook/">체험판</a>
+      <a href="./flipbook/">50쪽 미리보기</a>
       <a href="#stores">판매처</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+
+  <!-- SHOWCASE · 50쪽 플립북 전면 실행 -->
+  <section class="showcase" id="flipbook" aria-labelledby="showcase-title">
+    <div class="showcase-head">
+      <div>
+        <p class="eyebrow">Sample · 50 pages</p>
+        <h2 id="showcase-title">「보고 생각하며」 50쪽, 지금 넘겨 보세요 <span>4:5 · 무료</span></h2>
+      </div>
+      <div class="showcase-act">
+        <a class="btn btn-primary" href="./flipbook/">전체화면으로 크게 보기</a>
+        <a class="btn btn-ghost" href="#stores">어디서 사나요</a>
+      </div>
+    </div>
+    <div class="showcase-frame">
+      <iframe id="fbFrame" src="./flipbook/?embed=1" title="「보고 생각하며」 50쪽 샘플 플립북 — 바로 넘겨 보기" allow="autoplay" loading="eager"></iframe>
+    </div>
+    <p class="showcase-note">책장을 넘기듯 넘겨 보세요 · PC에서는 두 면, 휴대폰에서는 한 면씩 · 설치도 회원가입도 필요 없습니다</p>
+  </section>
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
@@ -287,7 +353,7 @@
         </p>
         <div class="cta">
           <a class="btn btn-primary" href="#books">전자책 보기</a>
-          <a class="btn btn-ghost" href="./flipbook/">플립북 체험판</a>
+          <a class="btn btn-ghost" href="#flipbook">50쪽 미리보기</a>
           <a class="btn btn-ghost" href="#cards">말씀카드</a>
         </div>
         <p class="hero-note">복음 3권 · 성도 2권 · 말씀카드 31종 — 설치 없이 브라우저에서 바로 열리는 플립북</p>
@@ -409,18 +475,18 @@
       <div class="sec-head">
         <div>
           <span class="sec-num">04 — Sample</span>
-          <h2 class="t" id="sample-title">플립북 체험판</h2>
+          <h2 class="t" id="sample-title">50쪽 미리보기</h2>
         </div>
-        <p class="sec-desc">사기 전에 먼저 넘겨 보세요. 5권 가운데 한 권을 브라우저에서 바로 펼쳐 보실 수 있습니다.</p>
+        <p class="sec-desc">사기 전에 먼저 넘겨 보세요. 「보고 생각하며」 50쪽을 브라우저에서 바로 펼쳐 보실 수 있습니다.</p>
       </div>
 
       <div class="sample-box sample-live">
         <div>
-          <h3>「보고 생각하며」 1권 복음 — 플립북 체험판</h3>
-          <p>표지부터 복음 앞부분 열한 쪽을 책장을 넘기듯 그대로 넘겨 보실 수 있습니다. PC에서는 양면으로, 휴대폰에서는 한 면씩 넘겨집니다. 설치도, 회원가입도 필요하지 않습니다.</p>
+          <h3>「보고 생각하며」 50쪽 — 플립북 미리보기</h3>
+          <p>표지부터 마지막 장까지 50쪽을 책장을 넘기듯 그대로 넘겨 보실 수 있습니다. PC에서는 두 면씩, 휴대폰에서는 한 면씩 넘겨지고, 배경음악도 원하실 때만 켜집니다. 설치도, 회원가입도 필요하지 않습니다.</p>
         </div>
         <div class="sample-cta">
-          <a class="btn btn-primary" href="./flipbook/">플립북 체험판 열기</a>
+          <a class="btn btn-primary" href="./flipbook/">50쪽 플립북 열기</a>
           <span class="pill">무료 · 설치 없이</span>
         </div>
       </div>
@@ -473,7 +539,7 @@
         <h4>More</h4>
         <a href="https://www.pinterest.com/josungwook">핀터레스트</a>
         <a href="https://www.tiktok.com/@doumedol">틱톡</a>
-        <a href="./flipbook/">플립북 체험판</a>
+        <a href="./flipbook/">50쪽 미리보기</a>
         <a href="#books">전자책</a>
       </div>
       <div class="col">
