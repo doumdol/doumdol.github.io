@@ -26,17 +26,21 @@ if(q.get('swipe')){
         var y=r.top+r.height/2;
         var x1=dir==='left'?r.left+r.width*0.8:r.left+r.width*0.2;
         var x2=dir==='left'?r.left+r.width*0.2:r.left+r.width*0.8;
-        log('before='+pageNum()+' rect='+[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(',')+' touchAction='+(win.getComputedStyle(el).touchAction));
-        function mk(t,x){return new win.PointerEvent(t,{bubbles:true,cancelable:true,composed:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:x,clientY:y,button:0,buttons:t==='pointerup'?0:1,width:10,height:10,pressure:t==='pointerup'?0:0.5});}
-        el.dispatchEvent(mk('pointerdown',x1));
+        log('before='+pageNum()+' rect='+[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(',')+' touchAction='+(win.getComputedStyle(el).touchAction)+' TouchCtor='+(typeof win.Touch));
+        function fire(type,x,active){
+          var t1=new win.Touch({identifier:7,target:el,clientX:x,clientY:y,pageX:x,pageY:y,screenX:x,screenY:y});
+          var ev=new win.TouchEvent(type,{bubbles:true,cancelable:true,composed:true,touches:active?[t1]:[],targetTouches:active?[t1]:[],changedTouches:[t1]});
+          el.dispatchEvent(ev);
+        }
+        fire('touchstart',x1,true);
         var n=0;
         var iv=setInterval(function(){
           n++;
           var x=x1+(x2-x1)*n/8;
-          el.dispatchEvent(mk('pointermove',x));
+          fire('touchmove',x,true);
           if(n>=8){
             clearInterval(iv);
-            el.dispatchEvent(mk('pointerup',x));
+            fire('touchend',x,false);
             setTimeout(function(){ log('swipe='+dir+' after='+pageNum()); }, 1500);
           }
         },16);
