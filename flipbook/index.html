@@ -54,6 +54,11 @@
 	
   <noscript><div><hr/><ul><li><a href="files/basic-html/page1.html">Pages</a></li></ul><hr style="width:80%"/></div></noscript>
   <style>
+    html, body, #tmpLoading, #bookContainer, .stage, .fb_stage, .main_bg, .bg_color,
+    body > div:not(.fbTopBar):not(.topBar):not(.bottomBar) {
+      background-color: #14161a !important;
+      background-image: none !important;
+    }
     .fbTopBar, .topBar, .bottomBar {
       transition: opacity 0.35s ease, transform 0.35s ease !important;
     }
