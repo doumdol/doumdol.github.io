@@ -80,11 +80,40 @@
   .showcase-head h2 span{color:var(--gold);font-family:var(--serif);font-weight:600;letter-spacing:0}
   .showcase-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .showcase-act .btn{padding:11px 20px;font-size:13.5px}
-  .showcase-frame{max-width:1280px;margin:0 auto;padding:0 22px}
+  .showcase-frame{position:relative;max-width:1280px;margin:0 auto;padding:0 22px}
   .showcase-frame iframe{
     display:block;width:100%;height:clamp(460px, calc(100svh - 214px), 880px);
     border:1px solid var(--line-strong);border-radius:2px;background:#fbfaf8;
     box-shadow:0 34px 70px -52px rgba(28,34,48,.65);
+  }
+  /* 전체화면 보기 플로팅 버튼(PC) · 첫 터치 전체화면 열기(모바일) */
+  .fs-btn{
+    position:absolute;right:38px;bottom:20px;z-index:3;
+    display:inline-flex;align-items:center;gap:8px;padding:10px 17px;
+    font-size:13px;font-weight:700;letter-spacing:.01em;color:#fff;
+    background:rgba(24,32,54,.88);border:1px solid rgba(255,255,255,.28);border-radius:999px;
+    cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 10px 24px -12px rgba(10,16,32,.7);transition:background .18s, transform .18s;
+  }
+  .fs-btn:hover{background:var(--cobalt);transform:translateY(-1px)}
+  .fs-btn .ic{font-size:15px;line-height:1}
+  .fs-touch{
+    display:none;position:absolute;inset:0 22px;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fs-touch span{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;pointer-events:none;
+    padding:9px 16px;font-size:12.5px;font-weight:700;color:#fff;
+    background:rgba(24,32,54,.84);border:1px solid rgba(255,255,255,.26);border-radius:999px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 8px 20px -10px rgba(10,16,32,.7);
+    animation:fsPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes fsPulse{0%,100%{opacity:.95}50%{opacity:.6}}
+  @media (hover:none), (max-width:760px){
+    .fs-btn{display:none}
+    .fs-touch{display:block}
   }
   .showcase-note{
     max-width:1280px;margin:12px auto 0;padding:0 22px;
@@ -148,6 +177,8 @@
     .showcase-head{padding:0 16px 10px;gap:12px}
     .showcase-frame{padding:0 12px}
     .showcase-frame iframe{height:clamp(400px, calc(100svh - 200px), 760px)}
+    .fs-touch{inset:0 12px}
+    .fs-btn{right:26px;bottom:16px}
     .showcase-note{padding:0 16px;font-size:12px}
     .showcase-head h2 span{display:none}
     .showcase-act .pc-txt{display:none}
@@ -167,6 +198,8 @@
     .showcase-act .btn{padding:9px 13px;font-size:12px;white-space:nowrap}
     .showcase-frame{padding:0 8px}
     .showcase-frame iframe{height:calc(100svh - 172px);min-height:430px}
+    .fs-touch{inset:0 8px}
+    .fs-touch span{bottom:14px;font-size:12px;padding:8px 14px}
     .showcase-note{padding:0 12px;font-size:11.5px;margin-top:10px}
     .hero-art{max-width:420px;margin:0 auto}
   }
@@ -340,7 +373,9 @@
       </div>
     </div>
     <div class="showcase-frame">
-      <iframe id="fbFrame" src="./flipbook/?embed=1" title="「보고 생각하며」 50쪽 샘플 플립북 — 바로 넘겨 보기" allow="autoplay" loading="eager"></iframe>
+      <iframe id="fbFrame" src="/flipbook/" title="「보고 생각하며」 50쪽 샘플 플립북 — 바로 넘겨 보기" allow="fullscreen; autoplay" allowfullscreen loading="eager"></iframe>
+      <button type="button" class="fs-btn" id="fsBtn" aria-label="플립북 전체화면으로 보기"><span class="ic" aria-hidden="true">⛶</span>전체화면으로 보기</button>
+      <button type="button" class="fs-touch" id="fsTouch" aria-label="터치해서 플립북 전체화면으로 보기"><span><span aria-hidden="true">⛶</span> 터치해서 전체화면으로 보기</span></button>
     </div>
     <p class="showcase-note">책장을 넘기듯 넘겨 보세요 · PC에서는 두 면, 휴대폰에서는 한 면씩 · 설치도 회원가입도 필요 없습니다</p>
   </section>
@@ -560,5 +595,29 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var frame=document.getElementById('fbFrame');
+  var btn=document.getElementById('fsBtn');
+  var touch=document.getElementById('fsTouch');
+  if(!frame) return;
+  function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement;}
+  function openFull(){
+    if(fsEl()) return;
+    var req=frame.requestFullscreen||frame.webkitRequestFullscreen||frame.msRequestFullscreen;
+    if(req){
+      try{
+        var p=req.call(frame);
+        if(p&&typeof p.catch==='function'){ p.catch(function(){ window.location.href='/flipbook/'; }); }
+        return;
+      }catch(e){}
+    }
+    window.location.href='/flipbook/';
+  }
+  if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
+  if(touch) touch.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
+  // 키보드 접근성: 플립북 영역에서 Enter/Space는 내부 조작을 위해 그대로 둠
+})();
+</script>
 </body>
 </html>
