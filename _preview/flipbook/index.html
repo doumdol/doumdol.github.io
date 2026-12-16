@@ -279,10 +279,14 @@
   @media (max-width:640px){
     .stage{padding:8px 10px 4px}
     .dock-in{padding:7px 10px calc(7px + env(safe-area-inset-bottom)); gap:6px}
-    .dock-nav{gap:8px}
-    .nbtn{min-height:38px; padding:0 11px; font-size:12px; gap:4px}
+    .dock-nav{gap:6px; flex-wrap:nowrap; justify-content:center}
+    .nbtn{min-height:38px; padding:0 10px; font-size:12px; gap:3px}
+    .nbtn .txt{display:none}
+    .nbtn.prev .ar,.nbtn.next .ar{font-size:20px; margin-top:-1px}
+    .bgm-btn .txt{display:inline}          /* BGM 은 글자를 남긴다 */
     .nbtn.util{margin-left:0}
-    .pager{min-width:100px}
+    .full-btn{display:none}                /* 모바일에서는 위 [전체화면] 버튼으로 */
+    .pager{min-width:96px; flex:1 1 auto; max-width:150px}
     .indicator{font-size:13px}
     .dock-cta{gap:2px 8px; font-size:11px; padding-top:6px}
     .cta-label{width:100%; text-align:center; font-size:11.5px}
@@ -390,17 +394,17 @@
 <footer class="dock" id="dock">
   <div class="dock-in">
     <div class="dock-nav">
-      <button class="nbtn prev" id="prevBtn" type="button" aria-label="이전 쪽"><span class="ar" aria-hidden="true">‹</span> 이전</button>
+      <button class="nbtn prev" id="prevBtn" type="button" aria-label="이전 쪽"><span class="ar" aria-hidden="true">‹</span><span class="txt">이전</span></button>
       <div class="pager" aria-live="polite" aria-atomic="true">
         <span class="indicator" id="indicator">표지</span>
         <span class="progress" aria-hidden="true"><span id="progressBar"></span></span>
       </div>
-      <button class="nbtn next" id="nextBtn" type="button" aria-label="다음 쪽">다음 <span class="ar" aria-hidden="true">›</span></button>
+      <button class="nbtn next" id="nextBtn" type="button" aria-label="다음 쪽"><span class="txt">다음</span><span class="ar" aria-hidden="true">›</span></button>
       <button class="nbtn util bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> BGM
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">BGM</span>
       </button>
-      <button class="nbtn util zoom-btn" id="zoomBtn" type="button" aria-label="현재 쪽 확대 보기"><span aria-hidden="true">⤢</span> 확대</button>
-      <a class="nbtn util full-btn" id="fullBtn" href="/flipbook/" target="_top" aria-label="전체화면으로 크게 보기">크게 보기 <span aria-hidden="true">↗</span></a>
+      <button class="nbtn util zoom-btn" id="zoomBtn" type="button" aria-label="현재 쪽 확대 보기"><span aria-hidden="true">⤢</span><span class="txt">확대</span></button>
+      <a class="nbtn util full-btn" id="fullBtn" href="/flipbook/" target="_top" aria-label="전체화면으로 크게 보기"><span class="txt">크게 보기</span><span aria-hidden="true">↗</span></a>
     </div>
     <div class="dock-cta">
       <span class="cta-label">전체 5권(복음 3권 · 성도 2권) 플립북 &amp; PDF 만나기</span>

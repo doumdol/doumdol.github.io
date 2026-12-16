@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>「보고 생각하며」 1권 복음 — 플립북 체험판 | 도움의 돌</title>
-<meta name="description" content="도움의 돌 「보고 생각하며」 1권 복음(복음 메시지) 앞부분을 책장을 넘기듯 넘겨 보는 온라인 플립북 체험판. 설치도 회원가입도 필요 없습니다.">
+<title>「보고 생각하며」 50쪽 샘플 — 플립북 | 도움의 돌</title>
+<meta name="description" content="도움의 돌 「보고 생각하며」 50쪽 샘플을 책장을 넘기듯 넘겨 보는 온라인 플립북. 설치도 회원가입도 필요 없습니다.">
 <meta name="theme-color" content="#fbfaf8">
 <meta property="og:type" content="website">
-<meta property="og:title" content="「보고 생각하며」 1권 복음 — 플립북 체험판 | 도움의 돌">
-<meta property="og:description" content="말씀이 그림이 되고, 그림이 책이 되었습니다. 1권 복음의 앞부분을 온라인 플립북으로 먼저 넘겨 보세요.">
+<meta property="og:title" content="「보고 생각하며」 50쪽 샘플 — 플립북 | 도움의 돌">
+<meta property="og:description" content="말씀이 그림이 되고, 그림이 책이 되었습니다. 「보고 생각하며」 50쪽을 온라인 플립북으로 먼저 넘겨 보세요.">
 <meta property="og:url" content="https://doumdol.com/flipbook/">
 <meta property="og:image" content="https://doumdol.com/flipbook/pages/page-01.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,25 +16,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="pages/page-01.webp">
-<link rel="preload" as="image" href="pages/page-02.webp">
-<link rel="preload" as="image" href="pages/page-03.webp">
 <style>
   :root{
     --paper:#fbfaf8;
     --paper-2:#f4f1ea;
-    --paper-3:#ece7dc;
     --ink:#1c2230;
     --soft:#5d6675;
     --line:rgba(28,34,48,.13);
     --line-2:rgba(28,34,48,.26);
     --gold:#a9822c;
     --cobalt:#24408f;
-    --orange:#c65a24;
+    --coral:#c65a24;
     --serif:"Noto Serif KR",serif;
     --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    --pw:420px; --ph:630px;
-    --sw:340px; --sh:510px;
+    /* 4:5 — 펼침면(한 면) 기준 */
+    --pw:420px; --ph:525px;
+    --sw:340px; --sh:425px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -91,7 +88,7 @@
   .stage{
     flex:1 1 auto; min-height:0;
     display:flex; flex-direction:column;
-    padding:12px 18px 6px;
+    padding:14px 18px 4px;
   }
   .book-viewport{
     position:relative; flex:1 1 auto; min-height:0;
@@ -102,37 +99,35 @@
   .book{
     position:relative; flex:none;
     width:calc(var(--pw) * 2); height:var(--ph);
-    perspective:2600px;
-    opacity:0; transition:opacity .35s ease;
+    perspective:2800px;
+    opacity:0; transition:opacity .35s ease, transform .72s cubic-bezier(.33,.05,.2,1);
     user-select:none; -webkit-user-select:none;
     touch-action:pan-y;
+    transform:translateX(0);
   }
   .book.ready{opacity:1}
+  .book.no-anim{transition:opacity .35s ease}
   .book-shadow{
-    position:absolute; left:3%; right:3%; bottom:-20px; height:42px; z-index:0;
-    background:radial-gradient(50% 50% at 50% 50%, rgba(28,34,48,.34) 0%, rgba(28,34,48,0) 72%);
-    filter:blur(7px); pointer-events:none;
+    position:absolute; left:4%; right:4%; bottom:-22px; height:44px; z-index:0;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(28,34,48,.32) 0%, rgba(28,34,48,0) 72%);
+    filter:blur(8px); pointer-events:none;
+    transition:left .72s cubic-bezier(.33,.05,.2,1), right .72s cubic-bezier(.33,.05,.2,1);
   }
   .book-base{
     position:absolute; inset:0; z-index:1; display:flex; overflow:hidden;
     border-radius:2px; pointer-events:none;
-    box-shadow:0 32px 60px -34px rgba(28,34,48,.52), 0 2px 5px rgba(28,34,48,.14);
   }
   .book-base .half{
     position:relative; flex:1 1 50%;
-    background:linear-gradient(90deg, #ece6d9 0%, #f7f4ec 55%, #f1ebe0 100%);
+    background:#f8f5ee;
+    transition:opacity .35s ease;
   }
-  .book-base .half.right{background:linear-gradient(270deg, #ece6d9 0%, #f7f4ec 55%, #f1ebe0 100%)}
-  .book-base .half::after{
-    content:""; position:absolute; inset:16px;
-    border:1px solid rgba(169,130,44,.24);
-  }
-  .book-base .half::before{
-    content:"도움의 돌"; position:absolute; left:50%; top:50%;
-    transform:translate(-50%,-50%);
-    font-family:var(--serif); font-size:12px; letter-spacing:.42em;
-    color:rgba(28,34,48,.2); white-space:nowrap; padding-left:.42em;
-  }
+  /* 표지만 보일 때 / 끝 페이지만 보일 때 — 빈 면은 감춘다 */
+  .book.is-closed .book-base .half.left{opacity:0}
+  .book.is-closed .book-shadow{left:50%; right:0}
+  .book.is-last .book-base .half.right{opacity:0}
+  .book.is-last .book-shadow{left:0; right:50%}
+
   .leaf{
     position:absolute; top:0; left:50%;
     width:var(--pw); height:var(--ph);
@@ -146,18 +141,20 @@
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
   }
   .face.front{
-    box-shadow:inset 14px 0 26px -20px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07);
+    box-shadow:inset 16px 0 28px -22px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07),
+               0 20px 40px -30px rgba(28,34,48,.55);
   }
   .face.back{
     -webkit-transform:rotateY(180deg); transform:rotateY(180deg);
-    box-shadow:inset -14px 0 26px -20px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07);
+    box-shadow:inset -16px 0 28px -22px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07),
+               0 20px 40px -30px rgba(28,34,48,.55);
   }
   .leaf:not(.flipped) .back,
   .leaf.flipped .front{pointer-events:none}
   .shade{
     position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
     transition:opacity .45s ease;
-    background:linear-gradient(90deg, rgba(28,34,48,.3) 0%, rgba(28,34,48,0) 26%, rgba(28,34,48,0) 74%, rgba(28,34,48,.3) 100%);
+    background:linear-gradient(90deg, rgba(28,34,48,.28) 0%, rgba(28,34,48,0) 26%, rgba(28,34,48,0) 74%, rgba(28,34,48,.28) 100%);
   }
   .leaf.turning .shade{opacity:1}
 
@@ -166,9 +163,13 @@
     container-type:size; background:#fdfcf9;
   }
   .page-inner img{
-    display:block; width:100%; height:100%; object-fit:cover;
+    display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center;
     user-select:none; -webkit-user-select:none; -webkit-user-drag:none;
+    background:#f6f3ec;
   }
+  .page-inner img.pending{opacity:0}
+  .page-inner img.loaded{opacity:1; transition:opacity .3s ease}
 
   /* ---------- single page (mobile) ---------- */
   .single{
@@ -190,38 +191,35 @@
   .end-inner{
     position:absolute; inset:0; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center;
-    padding:8% 8.5%; overflow:hidden;
-    font-size:clamp(9px, 3.15cqw, 17px); line-height:1.7; color:var(--ink);
+    padding:7% 8%; overflow:hidden;
+    font-size:clamp(8px, 3.05cqw, 17px); line-height:1.68; color:var(--ink);
     background:
       radial-gradient(120% 85% at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 56%),
       linear-gradient(180deg, #fbf9f4 0%, #f3eee3 100%);
   }
   .end-kicker{
-    display:inline-flex; align-items:center; gap:.8em; margin-bottom:1.15em;
-    font-size:.7em; font-weight:600; letter-spacing:.32em; color:var(--gold); text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:.8em; margin-bottom:1.1em;
+    font-size:.68em; font-weight:600; letter-spacing:.32em; color:var(--gold); text-transform:uppercase;
   }
   .end-kicker::before,.end-kicker::after{content:""; display:block; width:1.9em; height:1px; background:currentColor; opacity:.6}
-  .end-title{
-    margin:0; font-family:var(--serif); font-weight:600;
-    font-size:2.45em; letter-spacing:.07em; line-height:1.25; color:var(--ink);
-  }
-  .end-sub{margin:.6em 0 0; font-size:.84em; color:var(--soft); letter-spacing:.07em}
-  .end-rule{display:block; width:3.2em; height:1px; background:var(--gold); margin:1.65em 0 1.35em; opacity:.85}
-  .end-copy{margin:0; font-size:.88em; line-height:1.9; color:var(--soft)}
-  .end-cta-label{margin:1.75em 0 .9em; font-size:.88em; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
+  .end-title{margin:0; font-family:var(--serif); font-weight:600; font-size:2.4em; letter-spacing:.07em; line-height:1.22; color:var(--ink)}
+  .end-sub{margin:.55em 0 0; font-size:.82em; color:var(--soft); letter-spacing:.07em}
+  .end-rule{display:block; width:3.2em; height:1px; background:var(--gold); margin:1.5em 0 1.25em; opacity:.85}
+  .end-copy{margin:0; font-size:.86em; line-height:1.85; color:var(--soft)}
+  .end-cta-label{margin:1.6em 0 .85em; font-size:.86em; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
   .end-links{display:flex; flex-wrap:wrap; justify-content:center; gap:.5em}
   .end-btn{
     display:inline-flex; align-items:center; justify-content:center;
-    padding:.62em 1.15em; border:1px solid var(--line-2); border-radius:2px;
+    padding:.6em 1.1em; border:1px solid var(--line-2); border-radius:2px;
     background:#fff; color:var(--ink); text-decoration:none;
-    font-size:.82em; font-weight:700; letter-spacing:.01em; transition:.18s;
+    font-size:.8em; font-weight:700; letter-spacing:.01em; transition:.18s;
   }
   .end-btn:hover{border-color:var(--cobalt); color:var(--cobalt)}
   .end-btn.primary{background:var(--cobalt); border-color:var(--cobalt); color:#fff}
   .end-btn.primary:hover{background:#1c3579; border-color:#1c3579; color:#fff}
   .end-home{
-    display:inline-block; margin-top:1.9em; padding-bottom:2px;
-    font-size:.78em; color:var(--soft); text-decoration:none;
+    display:inline-block; margin-top:1.7em; padding-bottom:2px;
+    font-size:.76em; color:var(--soft); text-decoration:none;
     border-bottom:1px solid var(--line-2); transition:.18s;
   }
   .end-home:hover{color:var(--cobalt); border-color:var(--cobalt)}
@@ -249,10 +247,17 @@
   .nbtn:hover:not(:disabled){border-color:var(--cobalt); color:var(--cobalt)}
   .nbtn:disabled{opacity:.32; cursor:default}
   .nbtn .ar{font-size:17px; line-height:1; margin-top:-2px}
-  .nbtn.zoom-btn{margin-left:4px; color:var(--soft)}
-  .pager{display:flex; flex-direction:column; align-items:center; gap:5px; min-width:116px}
+  .nbtn.util{margin-left:4px; color:var(--soft)}
+  .bgm-btn[aria-pressed="true"]{border-color:var(--gold); color:var(--gold); background:#fffdf7}
+  .bgm-btn .eq{display:inline-flex; align-items:flex-end; gap:2px; height:12px; margin-right:1px}
+  .bgm-btn .eq i{display:block; width:2px; height:4px; background:currentColor; opacity:.65; border-radius:1px}
+  .bgm-btn[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite}
+  .bgm-btn[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.15s}
+  .bgm-btn[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.3s}
+  @keyframes eq{0%,100%{height:4px}50%{height:12px}}
+  .pager{display:flex; flex-direction:column; align-items:center; gap:5px; min-width:132px}
   .indicator{
-    font-family:var(--serif); font-size:14px; letter-spacing:.09em; color:var(--ink);
+    font-family:var(--serif); font-size:14px; letter-spacing:.08em; color:var(--ink);
     font-variant-numeric:tabular-nums; white-space:nowrap;
   }
   .progress{display:block; width:100%; height:2px; border-radius:2px; background:var(--line); overflow:hidden}
@@ -274,15 +279,25 @@
   @media (max-width:640px){
     .stage{padding:8px 10px 4px}
     .dock-in{padding:7px 10px calc(7px + env(safe-area-inset-bottom)); gap:6px}
-    .dock-nav{gap:8px}
-    .nbtn{min-height:38px; padding:0 11px; font-size:12px; gap:4px}
-    .nbtn.zoom-btn{margin-left:0}
-    .pager{min-width:92px}
+    .dock-nav{gap:6px; flex-wrap:nowrap; justify-content:center}
+    .nbtn{min-height:38px; padding:0 10px; font-size:12px; gap:3px}
+    .nbtn .txt{display:none}
+    .nbtn.prev .ar,.nbtn.next .ar{font-size:20px; margin-top:-1px}
+    .bgm-btn .txt{display:inline}          /* BGM 은 글자를 남긴다 */
+    .nbtn.util{margin-left:0}
+    .full-btn{display:none}                /* 모바일에서는 위 [전체화면] 버튼으로 */
+    .pager{min-width:96px; flex:1 1 auto; max-width:150px}
     .indicator{font-size:13px}
     .dock-cta{gap:2px 8px; font-size:11px; padding-top:6px}
     .cta-label{width:100%; text-align:center; font-size:11.5px}
     .cta-links a{padding:1px 9px}
   }
+
+  /* ---------- embed (메인 히어로 iframe) ---------- */
+  body.embed .topbar{display:none}
+  body.embed .dock-cta{display:none}
+  body.embed .stage{padding-top:10px}
+  body.embed .dock-in{padding-top:7px}
 
   /* ---------- zoom viewer ---------- */
   .zoom{
@@ -305,10 +320,7 @@
     font-size:13px; font-weight:600; cursor:pointer; transition:.18s;
   }
   .zbtn:hover{border-color:var(--cobalt); color:var(--cobalt)}
-  .zoom-stage{
-    position:relative; flex:1 1 auto; min-height:0; overflow:hidden;
-    touch-action:none; cursor:grab;
-  }
+  .zoom-stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; touch-action:none; cursor:grab}
   .zoom-stage.dragging{cursor:grabbing}
   .zoom-pages{
     position:absolute; left:50%; top:50%;
@@ -337,6 +349,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .leaf{transition-duration:.01s}
+    .book{transition-duration:.01s}
     .single-track{transition-duration:.01s}
     .progress span{transition:none}
   }
@@ -352,14 +365,14 @@
       <span class="brand-kr">도움의 돌</span>
       <span class="brand-en">Stone of Help</span>
     </a>
-    <p class="top-title"><b>「보고 생각하며」</b> 제1권 복음 · 플립북 체험판</p>
+    <p class="top-title"><b>「보고 생각하며」</b> 50쪽 샘플 · 플립북</p>
     <a class="home-btn" href="/">도움의 돌 홈 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
 <main class="stage">
   <div class="book-viewport" id="viewport">
-    <div class="book" id="book" aria-label="「보고 생각하며」 1권 복음 플립북 체험판">
+    <div class="book is-closed" id="book" aria-label="「보고 생각하며」 50쪽 샘플 플립북">
       <div class="book-base" aria-hidden="true">
         <div class="half left"></div>
         <div class="half right"></div>
@@ -371,7 +384,7 @@
     </div>
     <noscript>
       <div class="noscript">
-        <p>이 플립북 체험판을 넘겨 보려면 브라우저에서 자바스크립트를 허용해 주세요.<br>
+        <p>이 플립북을 넘겨 보려면 브라우저에서 자바스크립트를 허용해 주세요.<br>
         <a href="pages/page-01.webp">표지 보기</a> · <a href="https://doumdol.com/">도움의 돌 홈</a></p>
       </div>
     </noscript>
@@ -381,13 +394,17 @@
 <footer class="dock" id="dock">
   <div class="dock-in">
     <div class="dock-nav">
-      <button class="nbtn prev" id="prevBtn" type="button" aria-label="이전 쪽"><span class="ar" aria-hidden="true">‹</span> 이전</button>
+      <button class="nbtn prev" id="prevBtn" type="button" aria-label="이전 쪽"><span class="ar" aria-hidden="true">‹</span><span class="txt">이전</span></button>
       <div class="pager" aria-live="polite" aria-atomic="true">
-        <span class="indicator" id="indicator">1 / 12</span>
+        <span class="indicator" id="indicator">표지</span>
         <span class="progress" aria-hidden="true"><span id="progressBar"></span></span>
       </div>
-      <button class="nbtn next" id="nextBtn" type="button" aria-label="다음 쪽">다음 <span class="ar" aria-hidden="true">›</span></button>
-      <button class="nbtn zoom-btn" id="zoomBtn" type="button" aria-label="현재 쪽 확대 보기"><span aria-hidden="true">⤢</span> 확대</button>
+      <button class="nbtn next" id="nextBtn" type="button" aria-label="다음 쪽"><span class="txt">다음</span><span class="ar" aria-hidden="true">›</span></button>
+      <button class="nbtn util bgm-btn" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">BGM</span>
+      </button>
+      <button class="nbtn util zoom-btn" id="zoomBtn" type="button" aria-label="현재 쪽 확대 보기"><span aria-hidden="true">⤢</span><span class="txt">확대</span></button>
+      <a class="nbtn util full-btn" id="fullBtn" href="/flipbook/" target="_top" aria-label="전체화면으로 크게 보기"><span class="txt">크게 보기</span><span aria-hidden="true">↗</span></a>
     </div>
     <div class="dock-cta">
       <span class="cta-label">전체 5권(복음 3권 · 성도 2권) 플립북 &amp; PDF 만나기</span>
@@ -399,6 +416,8 @@
     </div>
   </div>
 </footer>
+
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="확대 보기">
   <div class="zoom-head">
@@ -417,25 +436,19 @@
   </div>
 </div>
 
+<script src="pages/manifest.js"></script>
 <script>
 (function () {
   'use strict';
 
-  /* 1권 복음 — 표지 + 본문 10쪽(2~11쪽) + 체험 끝 안내 = 12쪽 (짝수 스프레드) */
-  var PAGES = [
-    { src: 'pages/page-01.webp', alt: '표지 — 「보고 생각하며」 1권 복음, 흰 백합이 핀 들판' },
-    { src: 'pages/page-02.webp', alt: '2쪽 — 그날… 비 내리는 언덕과 십자가' },
-    { src: 'pages/page-03.webp', alt: '3쪽 — 그분이었습니다. 계곡과 마을, 길 위의 나그네' },
-    { src: 'pages/page-04.webp', alt: '4쪽 — 물 위에 놓인 다리와 구름 사이로 비치는 빛' },
-    { src: 'pages/page-05.webp', alt: '5쪽 — 산 위의 십자가를 향해 엎드린 사람들' },
-    { src: 'pages/page-06.webp', alt: '6쪽 — 무지개가 걸린 하늘 아래 방주와 양 떼' },
-    { src: 'pages/page-07.webp', alt: '7쪽 — 촛불 아래 둘러앉은 사람들, 전제 전체는 이렇다' },
-    { src: 'pages/page-08.webp', alt: '8쪽 — 황금빛 원 안에 선 그리스도와 천사들' },
-    { src: 'pages/page-09.webp', alt: '9쪽 — 나무 아래 선 예수님과 양 떼, 그의 마음을 살아갑니다' },
-    { src: 'pages/page-10.webp', alt: '10쪽 — 지혜서 구원할 자, 십자가와 세 동방박사 그림' },
-    { src: 'pages/page-11.webp', alt: '11쪽 — 지혜서 구원할 자, 말씀이 적힌 쪽' },
-    { end: true, alt: '체험판 끝 — 전체 5권 플립북과 PDF 안내' }
-  ];
+  /* pages/manifest.js 가 window.FLIPBOOK_PAGES 를 정의한다.
+     [{src, alt, end?}] — 홀수면 마지막에 끝 안내를 붙여 짝수로 맞춘다. */
+  var PAGES = (window.FLIPBOOK_PAGES || []).slice();
+  if (!PAGES.length) {
+    PAGES = [{ src: 'pages/page-01.webp', alt: '표지 — 「보고 생각하며」' }];
+  }
+  if (PAGES.length % 2 !== 0) PAGES.push({ end: true, alt: '마침 — 전체 5권 안내' });
+
   var TOTAL = PAGES.length;
   var LEAVES = TOTAL / 2;
 
@@ -447,6 +460,7 @@
   var prevBtn = $('prevBtn');
   var nextBtn = $('nextBtn');
   var zoomBtn = $('zoomBtn');
+  var bgmBtn = $('bgmBtn');
   var indicator = $('indicator');
   var progressBar = $('progressBar');
   var zoom = $('zoom');
@@ -455,15 +469,19 @@
   var zoomTitle = $('zoomTitle');
   var zoomPct = $('zoomPct');
   var zoomClose = $('zoomClose');
+  var audio = $('bgm');
+
+  var EMBED = /[?&]embed=1/.test(location.search);
+  if (EMBED) document.body.classList.add('embed');
 
   function endMarkup() {
     return '' +
       '<div class="page-inner"><div class="end-inner">' +
-        '<span class="end-kicker">체험판 · 여기까지</span>' +
+        '<span class="end-kicker">샘플 · 여기까지</span>' +
         '<h2 class="end-title">보고 생각하며</h2>' +
         '<p class="end-sub">복음 3권 · 성도 2권, 전체 다섯 권</p>' +
         '<span class="end-rule" aria-hidden="true"></span>' +
-        '<p class="end-copy">1권 복음의 첫 부분을 다 넘기셨습니다.<br>나머지 말씀 그림은 다섯 권 전체로 이어집니다.</p>' +
+        '<p class="end-copy">「보고 생각하며」 50쪽을 다 넘기셨습니다.<br>나머지 말씀 그림은 다섯 권 전체로 이어집니다.</p>' +
         '<p class="end-cta-label">전체 5권(복음 3권 · 성도 2권) 플립북 &amp; PDF 만나기</p>' +
         '<div class="end-links">' +
           '<a class="end-btn primary" href="https://smartstore.naver.com/stoneofhelp" target="_blank" rel="noopener">스마트스토어</a>' +
@@ -474,10 +492,34 @@
       '</div></div>';
   }
 
-  function innerFor(p) {
+  function innerFor(p, idx) {
     if (p.end) return endMarkup();
-    return '<div class="page-inner"><img src="' + p.src + '" alt="' + p.alt +
-      '" width="1280" height="1920" draggable="false" decoding="async"></div>';
+    return '<div class="page-inner"><img data-idx="' + idx + '" data-src="' + p.src + '"' +
+      ' alt="' + (p.alt || '') + '" width="1200" height="1500" draggable="false" decoding="async" class="pending"></div>';
+  }
+
+  /* ----- lazy image loading ----- */
+  var loaded = {};
+  function loadIdx(idx) {
+    if (idx < 0 || idx >= TOTAL) return;
+    var p = PAGES[idx];
+    if (!p || p.end || loaded[idx]) return;
+    loaded[idx] = true;
+    var imgs = document.querySelectorAll('img[data-idx="' + idx + '"]');
+    for (var k = 0; k < imgs.length; k++) {
+      var im = imgs[k];
+      if (im.getAttribute('src')) continue;
+      im.addEventListener('load', function () {
+        this.classList.remove('pending'); this.classList.add('loaded');
+      });
+      im.addEventListener('error', function () {
+        this.classList.remove('pending'); this.classList.add('loaded');
+      });
+      im.src = im.getAttribute('data-src');
+    }
+  }
+  function loadAround(idx) {
+    for (var d = -1; d <= 3; d++) loadIdx(idx + d);
   }
 
   /* ----- build spread leaves ----- */
@@ -488,10 +530,10 @@
     leaf.dataset.leaf = String(i);
     var front = document.createElement('div');
     front.className = 'face front';
-    front.innerHTML = innerFor(PAGES[i * 2]) + '<span class="shade" aria-hidden="true"></span>';
+    front.innerHTML = innerFor(PAGES[i * 2], i * 2) + '<span class="shade" aria-hidden="true"></span>';
     var back = document.createElement('div');
     back.className = 'face back';
-    back.innerHTML = innerFor(PAGES[i * 2 + 1]) + '<span class="shade" aria-hidden="true"></span>';
+    back.innerHTML = innerFor(PAGES[i * 2 + 1], i * 2 + 1) + '<span class="shade" aria-hidden="true"></span>';
     leaf.appendChild(front);
     leaf.appendChild(back);
     book.appendChild(leaf);
@@ -500,42 +542,60 @@
 
   /* ----- build single-page sheets ----- */
   var sheetEls = [];
-  PAGES.forEach(function (p) {
+  PAGES.forEach(function (p, idx) {
     var sp = document.createElement('div');
     sp.className = 'single-page';
-    sp.innerHTML = '<div class="sheet">' + innerFor(p) + '</div>';
+    sp.innerHTML = '<div class="sheet">' + innerFor(p, idx) + '</div>';
     singleTrack.appendChild(sp);
     sheetEls.push(sp);
   });
 
   var mqSingle = window.matchMedia('(max-width: 860px)');
   var modeSingle = mqSingle.matches;
-  var turned = 0;        /* flipped leaves, 0..LEAVES */
+  var turned = 0;        /* 넘긴 장 수, 0..LEAVES */
   var singleIndex = 0;   /* 0..TOTAL-1 */
   var spreadBusy = false;
   var zoomOpen = false;
 
   function computeSizes() {
     var rect = viewport.getBoundingClientRect();
-    var availW = Math.max(180, rect.width - 6);
-    var availH = Math.max(180, rect.height - 6);
+    var availW = Math.max(180, rect.width - 4);
+    var availH = Math.max(180, rect.height - 4);
     var root = document.documentElement.style;
     if (modeSingle) {
-      var wLimit = Math.min(availW, window.innerWidth - 22);
-      var sh = Math.min(availH, wLimit * 1.5);
-      var sw = sh * 2 / 3;
+      var wLimit = Math.min(availW, window.innerWidth - 20);
+      var sh = Math.min(availH, wLimit * 1.25);
+      var sw = sh * 0.8;
       root.setProperty('--sw', Math.floor(sw) + 'px');
       root.setProperty('--sh', Math.floor(sh) + 'px');
     } else {
-      var ph = Math.min(availH, availW * 0.75);
-      var pw = ph * 2 / 3;
+      /* 4:5 한 면 두 장 = 8:5 펼침면 */
+      var ph = Math.min(availH, availW / 1.6);
+      var pw = ph * 0.8;
       root.setProperty('--pw', Math.floor(pw) + 'px');
       root.setProperty('--ph', Math.floor(ph) + 'px');
+      applyOffset(false);
     }
   }
 
   function spreadZ(idx) {
     return (idx < turned) ? (100 + idx) : (100 + LEAVES - idx);
+  }
+
+  function applyOffset(animate) {
+    if (modeSingle) return;
+    var pw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pw')) || 0;
+    var x = 0;
+    if (turned === 0) x = -pw / 2;
+    else if (turned >= LEAVES) x = pw / 2;
+    if (!animate) book.classList.add('no-anim');
+    book.style.transform = 'translateX(' + x + 'px)';
+    if (!animate) {
+      void book.offsetWidth;
+      requestAnimationFrame(function () { book.classList.remove('no-anim'); });
+    }
+    book.classList.toggle('is-closed', turned === 0);
+    book.classList.toggle('is-last', turned >= LEAVES);
   }
 
   function applySpreadClasses() {
@@ -544,6 +604,7 @@
       l.classList.toggle('flipped', k < turned);
       if (!l.classList.contains('turning')) l.style.zIndex = String(spreadZ(k));
     }
+    applyOffset(false);
   }
 
   function updateActive() {
@@ -573,35 +634,33 @@
     }
   }
 
+  function pageIndices() {
+    if (modeSingle) return [singleIndex];
+    if (turned === 0) return [0];
+    if (turned >= LEAVES) return [TOTAL - 1];
+    return [2 * turned - 1, 2 * turned];
+  }
+
   function visibleImagePages() {
     var out = [];
-    if (modeSingle) {
-      var p = PAGES[singleIndex];
-      if (p && p.src) out.push({ src: p.src, alt: p.alt, num: singleIndex + 1 });
-      return out;
-    }
-    if (turned > 0) {
-      var li = 2 * turned - 1;
-      if (PAGES[li] && PAGES[li].src) out.push({ src: PAGES[li].src, alt: PAGES[li].alt, num: li + 1 });
-    }
-    if (turned < LEAVES) {
-      var ri = 2 * turned;
-      if (PAGES[ri] && PAGES[ri].src) out.push({ src: PAGES[ri].src, alt: PAGES[ri].alt, num: ri + 1 });
+    var idxs = pageIndices();
+    for (var k = 0; k < idxs.length; k++) {
+      var p = PAGES[idxs[k]];
+      if (p && p.src) out.push({ src: p.src, alt: p.alt || '', num: idxs[k] + 1 });
     }
     return out;
   }
 
   function updateUI() {
-    var atEnd = modeSingle ? (singleIndex === TOTAL - 1) : (turned === LEAVES);
-    var text;
-    var prog;
+    var atEnd = modeSingle ? (singleIndex === TOTAL - 1) : (turned >= LEAVES);
+    var text, prog;
     if (modeSingle) {
       text = (singleIndex + 1) + ' / ' + TOTAL;
       prog = singleIndex / (TOTAL - 1);
     } else if (turned === 0) {
-      text = '1 / ' + TOTAL;
+      text = '표지 · 1 / ' + TOTAL;
       prog = 0;
-    } else if (turned === LEAVES) {
+    } else if (turned >= LEAVES) {
       text = TOTAL + ' / ' + TOTAL;
       prog = 1;
     } else {
@@ -614,6 +673,9 @@
     nextBtn.disabled = atEnd;
     zoomBtn.disabled = visibleImagePages().length === 0;
     document.body.classList.toggle('at-end', atEnd);
+    loadAround(modeSingle ? singleIndex : pageIndices()[0]);
+    if (modeSingle) loadIdx(singleIndex + 1);
+    else loadIdx(pageIndices()[0] + 2);
   }
 
   function renderSingle(animate) {
@@ -644,7 +706,8 @@
       l.classList.toggle('flipped', k < turned);
       l.style.zIndex = String(spreadZ(k));
     }
-    leaf.style.zIndex = '300';
+    leaf.style.zIndex = '400';
+    applyOffset(true);
     void leaf.offsetWidth;
     leaf.classList.toggle('flipped', forward ? true : false);
 
@@ -660,20 +723,23 @@
       leaf.removeEventListener('transitionend', onEnd);
       leaf.classList.remove('turning');
       leaf.style.zIndex = String(spreadZ(idx));
+      applyOffset(false);
       spreadBusy = false;
     }
     function onEnd(e) {
       if (e.target === leaf && e.propertyName === 'transform') finish();
     }
     leaf.addEventListener('transitionend', onEnd);
-    timer = setTimeout(finish, 1000);
+    timer = setTimeout(finish, 1050);
   }
 
   function nextPage() {
     if (zoomOpen) return;
+    maybeStartBgm();
     if (modeSingle) {
       if (singleIndex >= TOTAL - 1) return;
       singleIndex += 1;
+      loadIdx(singleIndex + 1);
       renderSingle(true);
     } else {
       if (turned >= LEAVES) return;
@@ -683,6 +749,7 @@
 
   function prevPage() {
     if (zoomOpen) return;
+    maybeStartBgm();
     if (modeSingle) {
       if (singleIndex <= 0) return;
       singleIndex -= 1;
@@ -700,7 +767,12 @@
       renderSingle(true);
     } else {
       if (spreadBusy) return;
-      turned = Math.min(LEAVES, Math.max(0, Math.floor((pageIdx + 1) / 2)));
+      /* pageIdx 0 -> 표지(turned 0), pageIdx p -> p 가 왼쪽에 오는 펼침면 */
+      var t;
+      if (pageIdx === 0) t = 0;
+      else if (pageIdx >= TOTAL - 1) t = LEAVES;
+      else t = Math.ceil(pageIdx / 2);
+      turned = Math.min(LEAVES, Math.max(0, t));
       for (var k = 0; k < leaves.length; k++) leaves[k].classList.remove('turning');
       applySpreadClasses();
       updateUI();
@@ -711,14 +783,16 @@
   function switchMode(singleMode) {
     if (singleMode === modeSingle) return;
     if (singleMode) {
-      if (turned === 0) singleIndex = 0;
-      else if (turned >= LEAVES) singleIndex = TOTAL - 1;
-      else singleIndex = 2 * turned - 1;
+      var idxs = pageIndices();
+      singleIndex = idxs[0];
     } else {
-      turned = Math.min(LEAVES, Math.max(0, Math.floor((singleIndex + 1) / 2)));
+      var t;
+      if (singleIndex === 0) t = 0;
+      else if (singleIndex >= TOTAL - 1) t = LEAVES;
+      else t = Math.floor((singleIndex + 1) / 2);
+      turned = Math.min(LEAVES, Math.max(0, t));
       spreadBusy = false;
       for (var k = 0; k < leaves.length; k++) leaves[k].classList.remove('turning');
-      applySpreadClasses();
     }
     modeSingle = singleMode;
     document.body.classList.toggle('mode-single', modeSingle);
@@ -731,6 +805,64 @@
       updateActive();
     }
   }
+
+  /* ----- BGM ----- */
+  var bgmOn = false;
+  var bgmTouched = false;
+  var bgmTimer = 0;
+  var TARGET_VOL = 0.5;
+
+  function setBgmBtn() {
+    bgmBtn.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+    bgmBtn.setAttribute('aria-label', bgmOn ? '배경음악 끄기' : '배경음악 켜기');
+  }
+  function rampBgm(to, done) {
+    clearInterval(bgmTimer);
+    var from = audio.volume;
+    var start = Date.now();
+    var dur = 900;
+    bgmTimer = setInterval(function () {
+      var t = Math.min(1, (Date.now() - start) / dur);
+      audio.volume = Math.max(0, Math.min(1, from + (to - from) * t));
+      if (t >= 1) {
+        clearInterval(bgmTimer);
+        if (done) done();
+      }
+    }, 50);
+  }
+  function playBgm() {
+    if (!audio) return;
+    audio.volume = 0;
+    var pr = audio.play();
+    if (pr && typeof pr.then === 'function') {
+      pr.then(function () {
+        bgmOn = true; setBgmBtn(); rampBgm(TARGET_VOL);
+        try { localStorage.setItem('doumdol_bgm', 'on'); } catch (e) {}
+      }).catch(function () {
+        bgmOn = false; setBgmBtn();
+      });
+    } else {
+      bgmOn = true; setBgmBtn(); rampBgm(TARGET_VOL);
+    }
+  }
+  function pauseBgm() {
+    rampBgm(0, function () { audio.pause(); });
+    bgmOn = false; setBgmBtn();
+    try { localStorage.setItem('doumdol_bgm', 'off'); } catch (e) {}
+  }
+  function maybeStartBgm() {
+    if (bgmTouched || bgmOn) return;
+    bgmTouched = true;
+    playBgm();
+  }
+  bgmBtn.addEventListener('click', function () {
+    bgmTouched = true;
+    if (bgmOn) pauseBgm(); else playBgm();
+  });
+  audio.addEventListener('error', function () {
+    bgmBtn.disabled = true;
+    bgmBtn.setAttribute('aria-label', '배경음악을 불러오지 못했습니다');
+  });
 
   /* ----- buttons ----- */
   prevBtn.addEventListener('click', prevPage);
@@ -795,16 +927,16 @@
       var rect = single.getBoundingClientRect();
       var x = e.clientX - rect.left;
       if (x < rect.width * 0.32) {
-        if (singleIndex > 0) singleIndex -= 1;
+        if (singleIndex > 0) { singleIndex -= 1; maybeStartBgm(); }
       } else {
-        if (singleIndex < TOTAL - 1) singleIndex += 1;
+        if (singleIndex < TOTAL - 1) { singleIndex += 1; maybeStartBgm(); }
       }
       renderSingle(true);
       return;
     }
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0 && singleIndex < TOTAL - 1) singleIndex += 1;
-      else if (dx > 0 && singleIndex > 0) singleIndex -= 1;
+      if (dx < 0 && singleIndex < TOTAL - 1) { singleIndex += 1; maybeStartBgm(); }
+      else if (dx > 0 && singleIndex > 0) { singleIndex -= 1; maybeStartBgm(); }
     }
     renderSingle(true);
   }
@@ -849,7 +981,7 @@
     var gap = 10;
     var maxH = sh - 28;
     var maxW = sw - 36 - (n - 1) * gap;
-    var h = Math.min(maxH, maxW * 1.5 / n);
+    var h = Math.min(maxH, maxW * 1.25 / n);
     h = Math.max(140, Math.floor(h));
     for (var k = 0; k < zoomPages.children.length; k++) {
       zoomPages.children[k].style.height = h + 'px';
@@ -1001,10 +1133,13 @@
   /* ----- init ----- */
   function init() {
     document.body.classList.toggle('mode-single', modeSingle);
+    setBgmBtn();
+    try { if (localStorage.getItem('doumdol_bgm') === 'off') bgmTouched = true; } catch (e) {}
     computeSizes();
     applySpreadClasses();
     if (modeSingle) renderSingle(false);
     else { updateUI(); updateActive(); }
+    loadIdx(0); loadIdx(1); loadIdx(2); loadIdx(3);
     requestAnimationFrame(function () {
       computeSizes();
       if (modeSingle) renderSingle(false);
