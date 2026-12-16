@@ -222,23 +222,30 @@
     box-shadow:0 28px 60px -42px rgba(28,34,48,.6);
   }
   .sample-poster{
-    position:absolute;inset:0;z-index:4;
+    position:absolute;inset:0;z-index:4;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    background:radial-gradient(circle at 50% 45%, #232730 0%, #14161a 100%);
+    background:#14161a;
     border-radius:4px;cursor:pointer;padding:24px;text-align:center;
     transition:opacity .25s ease;
   }
   .sample-poster.hidden{opacity:0;pointer-events:none}
-  .sample-poster img{
-    height:min(300px,54%);width:auto;border-radius:3px;
-    box-shadow:0 22px 48px -16px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.16);
+  .sample-poster-bg{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(1.2);filter:blur(26px) brightness(.44) saturate(1.12);
+    pointer-events:none;z-index:0;
+  }
+  .sample-poster-cover{
+    position:relative;z-index:1;
+    height:min(310px,56%);width:auto;border-radius:3px;
+    box-shadow:0 24px 52px -14px rgba(0,0,0,.88);border:1px solid rgba(255,255,255,.22);
   }
   .sample-poster-btn{
+    position:relative;z-index:1;
     display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;
     background:#ea580c;color:#fff;font-size:15px;font-weight:800;border:0;cursor:pointer;
     box-shadow:0 10px 26px -8px rgba(234,88,12,.75);
   }
-  .sample-poster-sub{font-size:12.5px;color:rgba(255,255,255,.68);margin:0}
+  .sample-poster-sub{position:relative;z-index:1;font-size:12.5px;color:rgba(255,255,255,.78);margin:0;text-shadow:0 1px 6px rgba(0,0,0,.6)}
   .fs-btn{
     position:absolute;right:16px;bottom:16px;z-index:3;
     display:inline-flex;align-items:center;gap:6px;padding:9px 15px;
@@ -501,7 +508,8 @@
       <div class="showcase-frame" id="fsWrap">
         <iframe id="fbFrame" data-src="./flipbook/" title="보고 생각하며 50쪽 무료 플립북 체험판" allow="fullscreen; autoplay" allowfullscreen></iframe>
         <div class="sample-poster" id="samplePoster" role="button" tabindex="0" aria-label="50쪽 무료 플립북과 배경음악 시작하기">
-          <img src="assets/cover-01.jpg" alt="보고 생각하며 1권 표지">
+          <img class="sample-poster-bg" src="flipbook/files/page/1.jpg" alt="" aria-hidden="true">
+          <img class="sample-poster-cover" src="flipbook/files/page/1.jpg" alt="보고 생각하며 50쪽 샘플 표지">
           <button type="button" class="sample-poster-btn" id="sampleStartBtn">📖 50쪽 무료 체험 · 음악과 함께 보기</button>
           <p class="sample-poster-sub">누르시면 책장이 열리고 어쿠스틱 배경음악이 재생됩니다</p>
         </div>
