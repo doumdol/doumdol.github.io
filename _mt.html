@@ -1,8 +1,10 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 body{margin:0;background:#cfcfcf;font:600 12px system-ui,sans-serif;padding:8px}
 iframe{border:1px solid #888;background:#fff;display:block}
+#res{font:700 14px system-ui,sans-serif;color:#111;margin:8px 0;white-space:pre-wrap}
 </style></head><body>
 <div id="h"></div>
+<div id="res"></div>
 <script>
 var q=new URLSearchParams(location.search);
 var w=q.get('w')||390,h=q.get('h')||844,u=q.get('u')||'/';
@@ -10,5 +12,37 @@ document.getElementById('h').textContent=(q.get('label')||'test')+' '+w+'x'+h+' 
 var f=document.createElement('iframe');
 f.width=w; f.height=h; f.allow='fullscreen; autoplay'; f.allowFullscreen=true; f.src=u;
 document.body.appendChild(f);
+function pageNum(){try{var ins=f.contentDocument.querySelectorAll('input');for(var i=0;i<ins.length;i++){var v=ins[i].value;if(/^\s*\d+(\s*-\s*\d+)?\s*\/\s*\d+\s*$/.test(v||''))return v;}}catch(e){}return '?';}
+function log(s){document.getElementById('res').textContent+=(document.getElementById('res').textContent?'\n':'')+s;}
+if(q.get('swipe')){
+  f.addEventListener('load',function(){
+    setTimeout(function(){
+      try{
+        var d=f.contentDocument, win=f.contentWindow;
+        var el=d.querySelector('.book');
+        if(!el){log('NO .book element');return;}
+        var r=el.getBoundingClientRect();
+        var dir=q.get('swipe'); // left or right
+        var y=r.top+r.height/2;
+        var x1=dir==='left'?r.left+r.width*0.8:r.left+r.width*0.2;
+        var x2=dir==='left'?r.left+r.width*0.2:r.left+r.width*0.8;
+        log('before='+pageNum()+' rect='+[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(',')+' touchAction='+(win.getComputedStyle(el).touchAction));
+        function mk(t,x){return new win.PointerEvent(t,{bubbles:true,cancelable:true,composed:true,pointerId:7,pointerType:'touch',isPrimary:true,clientX:x,clientY:y,button:0,buttons:t==='pointerup'?0:1,width:10,height:10,pressure:t==='pointerup'?0:0.5});}
+        el.dispatchEvent(mk('pointerdown',x1));
+        var n=0;
+        var iv=setInterval(function(){
+          n++;
+          var x=x1+(x2-x1)*n/8;
+          el.dispatchEvent(mk('pointermove',x));
+          if(n>=8){
+            clearInterval(iv);
+            el.dispatchEvent(mk('pointerup',x));
+            setTimeout(function(){ log('swipe='+dir+' after='+pageNum()); }, 1500);
+          }
+        },16);
+      }catch(e){log('ERR '+e);}
+    }, 2200);
+  });
+}
 </script>
 </body></html>
