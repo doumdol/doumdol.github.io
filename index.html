@@ -153,6 +153,8 @@
   .btn:hover{transform:translateY(-1px)}
   .btn-primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff;box-shadow:0 10px 24px -14px rgba(36,64,143,.75)}
   .btn-primary:hover{background:#1c3579;border-color:#1c3579}
+  .btn-download{background:var(--orange,#c9581a);border-color:var(--orange,#c9581a);color:#fff;box-shadow:0 10px 24px -14px rgba(201,88,26,.75)}
+  .btn-download:hover{background:#ad4812;border-color:#ad4812}
   .btn-ghost{background:transparent;color:var(--ink)}
   .btn-ghost:hover{background:#fff}
   .hero-note{
@@ -187,15 +189,15 @@
 
   @media (max-width:760px){
     .showcase{padding:10px 0 14px}
-    .showcase-head{padding:0 12px 10px;align-items:center;gap:10px;flex-wrap:nowrap}
+    .showcase-head{padding:0 12px 10px;align-items:center;gap:8px;flex-wrap:wrap}
     .showcase-head .eyebrow{display:none}
     .showcase-head h2{font-size:15.5px;line-height:1.42;letter-spacing:-.02em}
     .showcase-head h2 span{display:none}
     .showcase-head h2 .tail{display:none}
     .showcase-act .pc-txt{display:none}
-    .showcase-act{flex:none}
+    .showcase-act{flex:none;display:flex;gap:6px}
     .showcase-act .btn-ghost{display:none}
-    .showcase-act .btn{padding:9px 13px;font-size:12px;white-space:nowrap}
+    .showcase-act .btn{padding:8px 11px;font-size:12px;white-space:nowrap}
     .showcase-frame{padding:0 8px}
     .showcase-frame iframe{height:calc(100svh - 172px);min-height:430px}
     .fs-touch{inset:0 8px}
@@ -368,6 +370,7 @@
         <h2 id="showcase-title">「보고 생각하며」 50쪽<span class="tail">, 지금 넘겨 보세요</span> <span>4:5 · 무료</span></h2>
       </div>
       <div class="showcase-act">
+        <a class="btn btn-download" href="https://drive.google.com/uc?export=download&id=1FXr2jTXpQS_1twdV7FUrVhMAGPQs4tSr" target="_blank" rel="noopener">📥 페친 무료 다운<span class="pc-txt">받기</span></a>
         <a class="btn btn-primary" href="./flipbook/"><span class="pc-txt">전체화면으로 </span>크게 보기 <span aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost" href="#stores">어디서 사나요</a>
       </div>
