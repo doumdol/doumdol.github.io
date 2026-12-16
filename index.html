@@ -89,6 +89,14 @@
     animation:fsPulse 2s ease-in-out infinite;vertical-align:middle;white-space:nowrap;
   }
   .touch-pill:hover{background:#c2410c}
+  .dl-pill{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 12px;border-radius:999px;border:0;
+    background:#1d4ed8;color:#fff;font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;cursor:pointer;box-shadow:0 6px 14px -6px rgba(29,78,216,.65);
+    vertical-align:middle;white-space:nowrap;transition:background .18s;
+  }
+  .dl-pill:hover{background:#1e40af}
   .showcase-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .showcase-act .btn{padding:11px 20px;font-size:13.5px}
   .showcase-frame{position:relative;max-width:1280px;margin:0 auto;padding:0 22px}
@@ -429,10 +437,9 @@
     <div class="showcase-head">
       <div>
         <p class="eyebrow">Sample · 50 pages</p>
-        <h2 id="showcase-title">「보고 생각하며」 50쪽<span class="tail">, 지금 넘겨 보세요</span> <span>4:5 · 무료</span> <button type="button" class="touch-pill" id="fsTitleBtn" aria-label="화면을 터치해 가로 전체화면으로 보기">👆 화면 터치!</button></h2>
+        <h2 id="showcase-title">「보고 생각하며」 50쪽<span class="tail">, 지금 넘겨 보세요</span> <span>4:5 · 무료</span> <button type="button" class="touch-pill" id="fsTitleBtn" aria-label="화면을 터치해 가로 전체화면으로 보기">👆 화면 터치!</button> <a class="dl-pill" href="./download/stone-of-help-sample-50.zip" download="보고생각하며_1권_50쪽_샘플_플립북.zip">📥 무료 다운 <small style="font-weight:600;opacity:.9">(PC용)</small></a></h2>
       </div>
       <div class="showcase-act">
-        <a class="btn btn-download" href="./download/stone-of-help-sample-50.zip" download="보고생각하며_1권_50쪽_샘플_플립북.zip">📥 페친 무료 다운<span class="pc-txt"> (PC·태블릿용)</span></a>
         <a class="btn btn-primary" href="./flipbook/"><span class="pc-txt">전체화면으로 </span>크게 보기 <span aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost" href="#stores">어디서 사나요</a>
       </div>
