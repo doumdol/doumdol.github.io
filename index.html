@@ -76,8 +76,19 @@
     display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
   }
   .showcase-head .eyebrow{margin:0 0 8px;font-size:10.5px}
-  .showcase-head h2{margin:0;font-size:clamp(19px,2.1vw,25px);font-weight:900;letter-spacing:-.03em}
+  .showcase-head h2{
+    margin:0;font-size:clamp(19px,2.1vw,25px);font-weight:900;letter-spacing:-.03em;
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
+  }
   .showcase-head h2 span{color:var(--gold);font-family:var(--serif);font-weight:600;letter-spacing:0}
+  .touch-pill{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 12px;border-radius:999px;border:0;
+    background:#ea580c;color:#fff;font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    cursor:pointer;box-shadow:0 6px 14px -6px rgba(234,88,12,.75);
+    animation:fsPulse 2s ease-in-out infinite;vertical-align:middle;white-space:nowrap;
+  }
+  .touch-pill:hover{background:#c2410c}
   .showcase-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .showcase-act .btn{padding:11px 20px;font-size:13.5px}
   .showcase-frame{position:relative;max-width:1280px;margin:0 auto;padding:0 22px}
@@ -419,7 +430,7 @@
     <div class="showcase-head">
       <div>
         <p class="eyebrow">Sample · 50 pages</p>
-        <h2 id="showcase-title">「보고 생각하며」 50쪽<span class="tail">, 지금 넘겨 보세요</span> <span>4:5 · 무료</span></h2>
+        <h2 id="showcase-title">「보고 생각하며」 50쪽<span class="tail">, 지금 넘겨 보세요</span> <span>4:5 · 무료</span> <button type="button" class="touch-pill" id="fsTitleBtn" aria-label="화면을 터치해 가로 전체화면으로 보기">👆 화면 터치!</button></h2>
       </div>
       <div class="showcase-act">
         <a class="btn btn-download" href="./download/stone-of-help-sample-50.zip" download="보고생각하며_1권_50쪽_샘플_플립북.zip">📥 페친 무료 다운<span class="pc-txt"> (PC·태블릿용)</span></a>
@@ -663,6 +674,7 @@
   var frame=document.getElementById('fbFrame');
   var btn=document.getElementById('fsBtn');
   var touch=document.getElementById('fsTouch');
+  var titleBtn=document.getElementById('fsTitleBtn');
   var exitBtn=document.getElementById('fsExit');
   if(!wrap||!frame) return;
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement;}
@@ -711,6 +723,7 @@
   document.addEventListener('webkitfullscreenchange',function(){ if(fsEl()===wrap) lockLandscape(); else unlockOrientation(); });
   if(btn) btn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   if(touch) touch.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
+  if(titleBtn) titleBtn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openFull(); });
   if(exitBtn) exitBtn.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); closeFull(); });
   // 인앱 브라우저(페북·인스타·카톡·네이버) 감지 시 크롬 열기 배너 표시
   var ua=navigator.userAgent||'';
