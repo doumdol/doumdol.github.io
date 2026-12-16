@@ -205,6 +205,9 @@
   }
   .sample-box h3{margin:0 0 10px;font-size:19px;font-weight:700;letter-spacing:-.02em}
   .sample-box p{margin:0;font-size:14px;color:var(--soft);line-height:1.8;max-width:44em}
+  .sample-live{border-style:solid;border-color:var(--line);background:linear-gradient(180deg,#ffffff,#faf8f3)}
+  .sample-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:none}
+  @media (max-width:720px){ .sample-cta{width:100%} .sample-cta .btn{width:100%;justify-content:center} }
   .pill{
     display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line-strong);
     font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);
@@ -263,7 +266,7 @@
       <a href="#books">전자책</a>
       <a href="#gallery">다섯 권</a>
       <a href="#cards">말씀카드</a>
-      <a href="#sample">체험판</a>
+      <a href="./flipbook/">체험판</a>
       <a href="#stores">판매처</a>
     </nav>
   </div>
@@ -283,6 +286,7 @@
         </p>
         <div class="cta">
           <a class="btn btn-primary" href="#books">전자책 보기</a>
+          <a class="btn btn-ghost" href="./flipbook/">플립북 체험판</a>
           <a class="btn btn-ghost" href="#cards">말씀카드</a>
         </div>
         <p class="hero-note">복음 3권 · 성도 2권 · 말씀카드 31종 — 설치 없이 브라우저에서 바로 열리는 플립북</p>
@@ -409,15 +413,15 @@
         <p class="sec-desc">사기 전에 먼저 넘겨 보세요. 5권 가운데 한 권을 브라우저에서 바로 펼쳐 보실 수 있습니다.</p>
       </div>
 
-      <!-- 내일 체험판을 올릴 자리:
-           1) flipbook/ 폴더에 체험판(HTML)을 올리고
-           2) 아래 a 태그의 href="./flipbook/" 과 '준비 중' 표기를 바꾸면 됩니다. -->
-      <div class="sample-box">
+      <div class="sample-box sample-live">
         <div>
-          <h3>체험판을 준비하고 있습니다</h3>
-          <p>며칠 안에 이 자리에서 「보고 생각하며」 한 권을 그대로 넘겨 보실 수 있습니다. 설치도, 회원가입도 필요하지 않습니다.</p>
+          <h3>「보고 생각하며」 1권 복음 — 플립북 체험판</h3>
+          <p>표지부터 복음 앞부분 열한 쪽을 책장을 넘기듯 그대로 넘겨 보실 수 있습니다. PC에서는 양면으로, 휴대폰에서는 한 면씩 넘겨집니다. 설치도, 회원가입도 필요하지 않습니다.</p>
         </div>
-        <span class="pill">Coming soon</span>
+        <div class="sample-cta">
+          <a class="btn btn-primary" href="./flipbook/">플립북 체험판 열기</a>
+          <span class="pill">무료 · 설치 없이</span>
+        </div>
       </div>
     </div>
   </section>
@@ -468,6 +472,7 @@
         <h4>More</h4>
         <a href="https://www.pinterest.com/josungwook">핀터레스트</a>
         <a href="https://www.tiktok.com/@doumedol">틱톡</a>
+        <a href="./flipbook/">플립북 체험판</a>
         <a href="#books">전자책</a>
       </div>
       <div class="col">
