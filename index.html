@@ -221,6 +221,24 @@
     border:1px solid var(--line-strong);border-radius:4px;background:#14161a;
     box-shadow:0 28px 60px -42px rgba(28,34,48,.6);
   }
+  .sample-poster{
+    position:absolute;inset:0;z-index:4;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:radial-gradient(circle at 50% 45%, #232730 0%, #14161a 100%);
+    border-radius:4px;cursor:pointer;padding:24px;text-align:center;
+    transition:opacity .25s ease;
+  }
+  .sample-poster.hidden{opacity:0;pointer-events:none}
+  .sample-poster img{
+    height:min(300px,54%);width:auto;border-radius:3px;
+    box-shadow:0 22px 48px -16px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.16);
+  }
+  .sample-poster-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;
+    background:#ea580c;color:#fff;font-size:15px;font-weight:800;border:0;cursor:pointer;
+    box-shadow:0 10px 26px -8px rgba(234,88,12,.75);
+  }
+  .sample-poster-sub{font-size:12.5px;color:rgba(255,255,255,.68);margin:0}
   .fs-btn{
     position:absolute;right:16px;bottom:16px;z-index:3;
     display:inline-flex;align-items:center;gap:6px;padding:9px 15px;
@@ -481,7 +499,12 @@
       </div>
 
       <div class="showcase-frame" id="fsWrap">
-        <iframe id="fbFrame" src="./flipbook/" title="보고 생각하며 50쪽 무료 플립북 체험판" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        <iframe id="fbFrame" data-src="./flipbook/" title="보고 생각하며 50쪽 무료 플립북 체험판" allow="fullscreen; autoplay" allowfullscreen></iframe>
+        <div class="sample-poster" id="samplePoster" role="button" tabindex="0" aria-label="50쪽 무료 플립북과 배경음악 시작하기">
+          <img src="assets/cover-01.jpg" alt="보고 생각하며 1권 표지">
+          <button type="button" class="sample-poster-btn" id="sampleStartBtn">📖 50쪽 무료 체험 · 음악과 함께 보기</button>
+          <p class="sample-poster-sub">누르시면 책장이 열리고 어쿠스틱 배경음악이 재생됩니다</p>
+        </div>
         <button type="button" class="fs-btn" id="fsBtn" aria-label="전체화면으로 보기">⛶ 전체화면으로 보기</button>
         <button type="button" class="fs-touch" id="fsTouch" aria-label="터치해서 가로 전체화면으로 보기"><span>📖 화면을 터치해 가로로 크게 보기</span></button>
         <button type="button" class="fs-exit" id="fsExit" aria-label="전체화면 닫기">✕ 닫기</button>
@@ -582,11 +605,24 @@
 (function(){
   var wrap=document.getElementById('fsWrap');
   var frame=document.getElementById('fbFrame');
+  var poster=document.getElementById('samplePoster');
+  var startBtn=document.getElementById('sampleStartBtn');
   var btn=document.getElementById('fsBtn');
   var touch=document.getElementById('fsTouch');
   var titleBtn=document.getElementById('fsTitleBtn');
   var exitBtn=document.getElementById('fsExit');
   if(!wrap||!frame) return;
+  function loadFlipbook(){
+    if(!frame.getAttribute('src')){
+      frame.setAttribute('src', frame.getAttribute('data-src')||'./flipbook/');
+    }
+    if(poster) poster.classList.add('hidden');
+  }
+  if(poster) poster.addEventListener('click',function(){ loadFlipbook(); });
+  if(startBtn) startBtn.addEventListener('click',function(e){ e.stopPropagation(); loadFlipbook(); });
+  document.querySelectorAll('a[href="#sample"]').forEach(function(a){
+    a.addEventListener('click',function(){ loadFlipbook(); });
+  });
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement;}
   function pokeFrame(){
     try{ if(frame&&frame.contentWindow) frame.contentWindow.dispatchEvent(new Event('resize')); }catch(e){}
@@ -605,6 +641,7 @@
     try{ if(screen.orientation&&typeof screen.orientation.unlock==='function') screen.orientation.unlock(); }catch(e){}
   }
   function openFull(){
+    loadFlipbook();
     if(fsEl()) return;
     var req=wrap.requestFullscreen||wrap.webkitRequestFullscreen||wrap.msRequestFullscreen;
     if(req){
