@@ -626,6 +626,13 @@
   var exitBtn=document.getElementById('fsExit');
   if(!wrap||!frame) return;
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement;}
+  function pokeFrame(){
+    try{
+      if(frame&&frame.contentWindow){
+        frame.contentWindow.dispatchEvent(new Event('resize'));
+      }
+    }catch(e){}
+  }
   function lockLandscape(){
     try{
       if(screen.orientation&&typeof screen.orientation.lock==='function'){
@@ -633,6 +640,8 @@
         if(q&&typeof q.catch==='function') q.catch(function(){});
       }
     }catch(e){}
+    setTimeout(pokeFrame,150);
+    setTimeout(pokeFrame,500);
   }
   function unlockOrientation(){
     try{ if(screen.orientation&&typeof screen.orientation.unlock==='function') screen.orientation.unlock(); }catch(e){}
