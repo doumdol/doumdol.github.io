@@ -1,9 +1,14 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;background:#cfcfcf;font:600 12px system-ui,sans-serif;display:flex;gap:14px;padding:8px;align-items:flex-start}
-h4{margin:4px 0}
+body{margin:0;background:#cfcfcf;font:600 12px system-ui,sans-serif;padding:8px}
 iframe{border:1px solid #888;background:#fff;display:block}
 </style></head><body>
-<div><h4>모바일 390×844 — 메인</h4><iframe allow="fullscreen; autoplay" allowfullscreen src="/?mt=1" width="390" height="844"></iframe></div>
-<div><h4>가로 844×390 — 메인</h4><iframe allow="fullscreen; autoplay" allowfullscreen src="/?mt=2" width="844" height="390"></iframe></div>
-<div><h4>모바일 390×844 — /flipbook/</h4><iframe allow="fullscreen; autoplay" allowfullscreen src="/flipbook/?mt=3" width="390" height="844"></iframe></div>
+<div id="h"></div>
+<script>
+var q=new URLSearchParams(location.search);
+var w=q.get('w')||390,h=q.get('h')||844,u=q.get('u')||'/';
+document.getElementById('h').textContent=(q.get('label')||'test')+' '+w+'x'+h+' '+u;
+var f=document.createElement('iframe');
+f.width=w; f.height=h; f.allow='fullscreen; autoplay'; f.allowFullscreen=true; f.src=u;
+document.body.appendChild(f);
+</script>
 </body></html>
