@@ -108,9 +108,9 @@
   .book.ready{opacity:1}
   .book.no-anim{transition:opacity .35s ease}
   .book-shadow{
-    position:absolute; left:4%; right:4%; bottom:-22px; height:44px; z-index:0;
-    background:radial-gradient(50% 50% at 50% 50%, rgba(28,34,48,.32) 0%, rgba(28,34,48,0) 72%);
-    filter:blur(8px); pointer-events:none;
+    position:absolute; left:2%; right:2%; bottom:-24px; height:52px; z-index:0;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(28,34,48,.34) 0%, rgba(28,34,48,0) 72%);
+    filter:blur(9px); pointer-events:none;
     transition:left .72s cubic-bezier(.33,.05,.2,1), right .72s cubic-bezier(.33,.05,.2,1);
   }
   .book-base{
@@ -140,14 +140,13 @@
     position:absolute; inset:0; overflow:hidden; background:#fdfcf9;
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
   }
+  /* 3D 변환 안에서는 바깥 그림자가 판때기처럼 그려져서, 면에는 안쪽 그늘과 테두리만 준다 */
   .face.front{
-    box-shadow:inset 16px 0 28px -22px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07),
-               0 20px 40px -30px rgba(28,34,48,.55);
+    box-shadow:inset 16px 0 28px -22px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07);
   }
   .face.back{
     -webkit-transform:rotateY(180deg); transform:rotateY(180deg);
-    box-shadow:inset -16px 0 28px -22px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07),
-               0 20px 40px -30px rgba(28,34,48,.55);
+    box-shadow:inset -16px 0 28px -22px rgba(28,34,48,.5), 0 0 0 1px rgba(28,34,48,.07);
   }
   .leaf:not(.flipped) .back,
   .leaf.flipped .front{pointer-events:none}
