@@ -53,6 +53,63 @@
 	
 	
   <noscript><div><hr/><ul><li><a href="files/basic-html/page1.html">Pages</a></li></ul><hr style="width:80%"/></div></noscript>
+  <style>
+    .fbTopBar, .topBar, .bottomBar {
+      transition: opacity 0.35s ease, transform 0.35s ease !important;
+    }
+    body.hide-toolbars .fbTopBar,
+    body.hide-toolbars .topBar {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-100%) !important;
+    }
+    body.hide-toolbars .bottomBar {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(100%) !important;
+    }
+  </style>
+  <script>
+  (function(){
+    var timer = null;
+    function isMobileOrFs(){
+      return window.innerWidth <= 960 || window.innerHeight <= 560 ||
+        !!(document.fullscreenElement || document.webkitFullscreenElement || window.parent !== window);
+    }
+    function scheduleHide(){
+      clearTimeout(timer);
+      if (!isMobileOrFs()) {
+        document.body.classList.remove('hide-toolbars');
+        return;
+      }
+      timer = setTimeout(function(){
+        document.body.classList.add('hide-toolbars');
+      }, 2400);
+    }
+    function showBriefly(e){
+      // 상단 툴바 근처를 누르거나 마우스 움직일 때만 잠깐 복귀, 책 넘길 땐 숨김 유지/재시작
+      if (e && e.type === 'touchstart' && e.touches && e.touches[0]) {
+        var y = e.touches[0].clientY;
+        if (y < 64 || y > window.innerHeight - 64) {
+          document.body.classList.remove('hide-toolbars');
+        }
+      } else if (!e || e.type === 'resize') {
+        document.body.classList.remove('hide-toolbars');
+      }
+      scheduleHide();
+    }
+    window.addEventListener('load', scheduleHide);
+    window.addEventListener('resize', showBriefly);
+    document.addEventListener('touchstart', showBriefly, { passive: true });
+    document.addEventListener('click', function(e){
+      if (e.target && e.target.closest && e.target.closest('.fbTopBar, .topBar, .bottomBar')) {
+        document.body.classList.remove('hide-toolbars');
+        scheduleHide();
+      }
+    });
+    scheduleHide();
+  })();
+  </script>
       
 </body>
 
