@@ -298,8 +298,9 @@
   }
   .guide-acc-body p{margin:12px 0 0}
   .inapp-inline{
-    display:none;margin-top:12px;padding:12px 14px;border-radius:6px;
-    background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;
+    display:none;padding:10px 16px;
+    background:#fff7ed;border-bottom:1px solid #fed7aa;color:#7c2d12;
+    font-size:12.5px;line-height:1.45;position:sticky;top:0;z-index:95;
   }
   .inapp-inline.show{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .inapp-chrome-btn{
@@ -373,6 +374,11 @@
 </style>
 </head>
 <body>
+
+<div class="inapp-inline" id="inappBar" role="region" aria-label="브라우저 안내">
+  <span id="inappMsg">페북·앱 안에서는 가로 전체화면이 막혀요. 크롬으로 여시면 가로로 넓게 보입니다.</span>
+  <a class="inapp-chrome-btn" id="inappChrome" href="intent://doumdol.com/#Intent;scheme=https;package=com.android.chrome;end">크롬으로 바로 열기 ↗</a>
+</div>
 
 <header class="topbar">
   <div class="wrap">
@@ -524,10 +530,6 @@
         <div class="guide-acc-body">
           <p><strong>스마트폰(모바일)</strong>에서는 위의 <strong>「화면넓게하기」</strong>를 누르시거나 화면을 터치하시면 가로 전체화면으로 책장을 넘기며 보실 수 있습니다.</p>
           <p><strong>다운받기(.zip 파일, 39.87MB)</strong>는 PC·태블릿 전용입니다. 압축을 풀고 폴더 안의 <code>index.html</code>을 열면 인터넷 없이도 배경음악과 함께 보실 수 있습니다. (휴대폰에서는 내려받으셔도 열 수 없으니 위 화면에서 바로 감상해 주세요.)</p>
-          <div class="inapp-inline" id="inappBar" role="region" aria-label="브라우저 안내">
-            <span id="inappMsg">앱 내 브라우저에서는 가로 전환이 제한될 수 있어요. 크롬으로 여시면 한눈에 넓게 보입니다.</span>
-            <a class="inapp-chrome-btn" id="inappChrome" href="intent://doumdol.com/#Intent;scheme=https;package=com.android.chrome;end">크롬으로 바로 열기 ↗</a>
-          </div>
         </div>
       </details>
     </div>
