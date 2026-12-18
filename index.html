@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>도움의 돌 · Stone of Help — 말씀 아트 · 전자책 · 말씀카드</title>
-<meta name="description" content="1985년에 거듭나 걸어온 신앙의 길 위에서, 2009년부터 SNS로 성경 말씀과 그림을 매일 나누어 온 '도움의 돌(Stone of Help)'. 복음 3권·성도 2권 전자책 「보고 생각하며」와 유화 말씀카드.">
+<meta name="description" content="1985년에 거듭나 걸어온 신앙의 길 위에서, 2009년부터 SNS로 성경 말씀과 그림을 매일 나누어 온 '도움의 돌(Stone of Help)'. 복음 3권·성도 2권 전자책 「보고 생각하며」와 유화 말씀카드, 연말 신작 「인장 말씀 액자 12종 세트」.">
 <meta name="theme-color" content="#fbfaf8">
 <meta name="p:domain_verify" content="83199bc5c5bbca34c683882e869c2d91"/>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doumdol.com/">
 <meta property="og:title" content="도움의 돌 · Stone of Help — 말씀 아트 · 전자책">
-<meta property="og:description" content="성탄·송구영신 말씀카드 20종 무료 선물. 말씀이 그림이 되고, 그림이 책이 되었습니다. 「보고 생각하며」 50쪽 무료 미리보기">
+<meta property="og:description" content="연말 주력 신작 인장 말씀 액자 12종 세트. 성탄·송구영신 말씀카드 20종 무료 선물. 말씀이 그림이 되고, 그림이 책이 되었습니다. 「보고 생각하며」 50쪽 무료 미리보기">
 <meta property="og:image" content="https://doumdol.com/assets/cover-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -131,6 +131,97 @@
     .hero-cta{flex-direction:column}
     .hero-cta .btn{width:100%}
   }
+
+  /* ---------- 0-1. NEW — 인장 말씀 액자 12종 세트 (연말 주력 신작) ---------- */
+  .new-strip{
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    padding:10px 18px;background:var(--ink);color:#f7f2e7;
+    border-bottom:2px solid var(--gold);
+    font-size:13.5px;letter-spacing:-.01em;line-height:1.4;text-align:center;
+    transition:background .18s;
+  }
+  .new-strip:hover{background:var(--cobalt)}
+  .new-strip .new-tag{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    background:var(--gold);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;
+  }
+  .new-strip strong{font-weight:800;color:#fff}
+  .new-strip .new-sub{color:rgba(247,242,231,.78)}
+  .new-strip .new-go{font-weight:700;color:#f0cf8a;white-space:nowrap}
+  @media (max-width:620px){
+    .new-strip{font-size:12.5px;padding:9px 12px;gap:6px}
+    .new-strip .new-sub{display:none}
+  }
+
+  .seal-sec{border-top:0;padding:0 0 40px;scroll-margin-top:76px}
+  .seal-card{
+    position:relative;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;
+    padding:32px 36px;border-radius:10px;
+    background:
+      radial-gradient(110% 120% at 100% 0%, rgba(169,130,44,.16) 0%, rgba(169,130,44,0) 55%),
+      radial-gradient(110% 120% at 0% 100%, rgba(122,46,18,.08) 0%, rgba(122,46,18,0) 60%),
+      linear-gradient(135deg,#fffefb 0%,#f8f3e8 100%);
+    border:1px solid rgba(169,130,44,.5);
+    box-shadow:0 26px 60px -44px rgba(90,60,15,.55);
+  }
+  .seal-card::before{
+    content:"";position:absolute;inset:8px;border:1px solid rgba(169,130,44,.22);border-radius:6px;pointer-events:none;
+  }
+  .seal-visual{position:relative;z-index:1}
+  .seal-main{
+    display:block;padding:8px;background:#fff;border-radius:4px;
+    border:1px solid rgba(169,130,44,.35);
+    box-shadow:0 18px 40px -26px rgba(70,45,10,.55);
+  }
+  .seal-main img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:2px}
+  .seal-previews{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .seal-previews a{
+    display:block;padding:4px;background:#fff;border:1px solid var(--line);border-radius:4px;
+    transition:border-color .18s, transform .18s;
+  }
+  .seal-previews a:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .seal-previews img{width:58px;height:auto;border-radius:2px}
+  .seal-previews span{font-size:12px;color:var(--soft);line-height:1.5;margin-left:2px}
+  .seal-copy{position:relative;z-index:1}
+  .seal-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .seal-badge-new{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+    background:#7a2e12;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;
+  }
+  .seal-badge-new::before{content:"";width:6px;height:6px;border-radius:50%;background:#f0cf8a}
+  .seal-badge-edition{
+    display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
+    background:rgba(169,130,44,.14);border:1px solid rgba(169,130,44,.4);color:#7c5b14;
+    font-size:12px;font-weight:700;
+  }
+  .seal-copy h2{
+    margin:0 0 10px;font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.24;color:var(--ink);
+  }
+  .seal-copy h2 span{color:#7a2e12}
+  .seal-lead{margin:0 0 16px;color:var(--soft);font-size:15px;line-height:1.72;max-width:580px}
+  .seal-parts{
+    list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;
+  }
+  .seal-parts li{
+    display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border-radius:6px;
+    background:rgba(255,255,255,.72);border:1px solid var(--line);line-height:1.42;
+  }
+  .seal-parts b{flex:0 0 auto;color:#7a2e12;font-family:var(--serif);font-size:12px;font-weight:600;margin-top:2px}
+  .seal-parts strong{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .seal-parts span{display:block;color:var(--soft);font-size:12px}
+  .seal-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+  .seal-price strong{font-size:24px;font-weight:900;letter-spacing:-.02em}
+  .seal-price span{font-size:13.5px;color:var(--soft)}
+  .seal-cta{display:flex;flex-wrap:wrap;gap:8px}
+  .seal-cta .btn{padding:12px 18px;font-size:14px;border-radius:6px}
+  @media (max-width:860px){
+    .seal-sec{padding:0 0 28px}
+    .seal-card{grid-template-columns:1fr;gap:22px;padding:22px 18px}
+    .seal-visual{max-width:360px;width:100%;margin:0 auto}
+    .seal-cta .btn{width:100%}
+  }
+  @media (max-width:420px){ .seal-parts{grid-template-columns:1fr} }
 
   /* ---------- 0. Christmas Gift Banner ---------- */
   .gift-sec{border-top:0;padding:0 0 56px}
@@ -438,6 +529,7 @@
       <span class="brand-en">STONE OF HELP</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
+      <a href="#seal" style="color:#7a2e12;font-weight:800">인장 액자 12종</a>
       <a href="#gift" style="color:var(--orange);font-weight:700">🎄 무료 선물</a>
       <a href="#books">전자책</a>
       <a href="#cards">말씀카드</a>
@@ -448,6 +540,13 @@
 </header>
 
 <main id="top">
+  <!-- 0-1. NEW — 연말 주력 신작 안내 띠 -->
+  <a class="new-strip" href="#seal" aria-label="연말 주력 신작 인장 말씀 액자 12종 세트 보러 가기">
+    <span class="new-tag">NEW</span>
+    <span>연말 주력 신작 · <strong>인장 말씀 액자 12종 세트</strong> <span class="new-sub">리미티드 아트북 에디션 · 국내 18,000원 / 해외 $14.99</span></span>
+    <span class="new-go">보러 가기 ↓</span>
+  </a>
+
   <!-- 1. Hero 섹션 -->
   <section class="hero">
     <div class="wrap">
@@ -471,6 +570,47 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 0-2. 00 — 인장 말씀 액자 12종 세트 (연말 주력 신작) -->
+  <section id="seal" class="seal-sec">
+    <div class="wrap">
+      <article class="seal-card">
+        <div class="seal-visual">
+          <a class="seal-main" href="assets/seal-main.jpg" target="_blank" rel="noopener" aria-label="인장 말씀 액자 12종 세트 대표 이미지 크게 보기">
+            <img src="assets/seal-main.jpg" alt="인장 말씀 액자 12종 세트 — 열두 가지 인장과 12장 카드 전체 시트" width="1000" height="1000" loading="lazy">
+          </a>
+          <div class="seal-previews">
+            <a href="assets/seal-cards-sheet.jpg" target="_blank" rel="noopener" aria-label="인장 말씀 액자 12종 전체 시트 크게 보기"><img src="assets/seal-cards-sheet.jpg" alt="인장 말씀 액자 12종 전체 시트" loading="lazy"></a>
+            <a href="assets/seal-poster.jpg" target="_blank" rel="noopener" aria-label="인장 말씀 액자 12종 포스터 크게 보기"><img src="assets/seal-poster.jpg" alt="인장 말씀 액자 12종 포스터" loading="lazy"></a>
+            <span>12종 전체 시트 · 포스터<br>눌러서 크게 보기</span>
+          </div>
+        </div>
+        <div class="seal-copy">
+          <div class="seal-badges">
+            <span class="seal-badge-new">NEW · 연말 주력 신작</span>
+            <span class="seal-badge-edition">리미티드 아트북 에디션</span>
+          </div>
+          <h2>인장 말씀 액자 <span>12종 세트</span></h2>
+          <p class="seal-lead">
+            금·은·청동·로즈골드·옥·코발트·붉은 왁스까지 — 수채화 화조도 위에 열두 인장을 찍고, 개역개정 말씀과 짧은 묵상을 담은 액자 카드 12종.
+            고화질 액자 카드 12장 + 한지 PDF 전자책 + PC용 5초 자동 슬라이드쇼 + 3D 책 넘김 HTML 올인원 패키지입니다.
+          </p>
+          <ul class="seal-parts">
+            <li><b>01</b><div><strong>A5 고화질 액자 카드 12장</strong><span>1448×2048px · 인쇄·액자용</span></div></li>
+            <li><b>02</b><div><strong>한지 PDF 전자책</strong><span>A5 12쪽 무손실 묵상집</span></div></li>
+            <li><b>03</b><div><strong>PC용 5초 자동 슬라이드쇼</strong><span>HTML 하나로 인터넷 없이 디지털 액자</span></div></li>
+            <li><b>04</b><div><strong>3D 책 넘김 HTML</strong><span>한지 선물 뷰어 플립북</span></div></li>
+          </ul>
+          <p class="seal-price"><strong>18,000원</strong><span>국내 판매가 · 해외 $14.99</span></p>
+          <div class="seal-cta">
+            <a class="btn btn-primary" href="https://smartstore.naver.com/stoneofhelp/products/13960124572" target="_blank" rel="noopener">스마트스토어 구매 →</a>
+            <a class="btn btn-ghost" href="https://ctee.kr/item/store/128573" target="_blank" rel="noopener">크티(CTEE) 구매 →</a>
+            <a class="btn btn-ghost" href="https://stoneofhelp.gumroad.com/l/seal-scripture-frame-cards-12" target="_blank" rel="noopener">Gumroad (해외) $14.99 →</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -568,11 +708,12 @@
           <p class="eyebrow">02 — Word Cards &amp; Calendar</p>
           <h2 style="margin:0 0 12px;font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.025em;">작품으로 전하는 말씀 선물</h2>
           <p style="margin:0;color:var(--soft);font-size:15.5px;">
-            고화질 인쇄용 말씀카드와 2027 정미년 양의 해 달력을 함께 만나보세요. 성탄·송구영신 무료 나눔 카드 20종도 준비되어 있습니다.
+            금·은·청동 인장을 찍은 인장 말씀 액자 12종 세트와 고화질 인쇄용 말씀카드, 2027 정미년 양의 해 달력을 함께 만나보세요. 성탄·송구영신 무료 나눔 카드 20종도 준비되어 있습니다.
           </p>
         </div>
         <div class="feature-box">
           <ul class="feature-list">
+            <li><strong>인장 말씀 액자 12종 세트</strong><span>18,000원 · $14.99</span></li>
             <li><strong>2027 양의 해 말씀카드 12종</strong><span>12,000원 · $9.99</span></li>
             <li><strong>2027 양의 해 12개월 캘린더 PDF</strong><span>7,000원 · $6.99</span></li>
             <li><strong>매일 묵상 유화 말씀카드 31종</strong><span>5,000원 · $4.99</span></li>
@@ -633,7 +774,7 @@
         <a class="store-main-btn" href="https://mkt.shopping.naver.com/link/6b239ae483fa4e7476ad3553">
           <div>
             <div class="store-title">국내 구매 · 네이버 스마트스토어</div>
-            <div class="store-desc">5권 플립북 · 5권 PDF · 10권 HTML판 · 말씀카드 · 2027 캘린더 (네이버페이 간편결제)</div>
+            <div class="store-desc">5권 플립북 · 5권 PDF · 10권 HTML판 · 인장 액자 12종 · 말씀카드 · 2027 캘린더 (네이버페이 간편결제)</div>
           </div>
           <span class="store-arrow">바로가기 →</span>
         </a>
@@ -641,7 +782,7 @@
         <a class="store-sub-btn" href="https://ctee.kr/place/saltgarden">
           <div>
             <div class="store-title">국내 구매 · 크티 (saltgarden)</div>
-            <div class="store-desc">5권 플립북 · 5권 PDF · 2027 캘린더 · 말씀카드 (성탄 20종 무료 체험 포함)</div>
+            <div class="store-desc">5권 플립북 · 5권 PDF · 인장 액자 12종 · 2027 캘린더 · 말씀카드 (성탄 20종 무료 체험 포함)</div>
           </div>
           <span class="store-arrow">바로가기 →</span>
         </a>
@@ -651,7 +792,7 @@
         <a class="store-global-btn" href="https://stoneofhelp.gumroad.com">
           <div>
             <div class="store-title">해외 구매 · Gumroad</div>
-            <div class="store-desc">Global Store · 5권 플립북 &amp; PDF · 말씀카드 &amp; 2027 캘린더 (USD 해외 카드 · PayPal)</div>
+            <div class="store-desc">Global Store · 5권 플립북 &amp; PDF · 인장 액자 12종 · 말씀카드 &amp; 2027 캘린더 (USD 해외 카드 · PayPal)</div>
           </div>
           <span class="store-arrow">Open Store →</span>
         </a>
