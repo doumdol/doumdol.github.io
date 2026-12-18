@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doumdol.com/">
 <meta property="og:title" content="도움의 돌 · Stone of Help — 말씀 아트 · 전자책">
-<meta property="og:description" content="말씀이 그림이 되고, 그림이 책이 되었습니다. 「보고 생각하며」 50쪽 무료 미리보기">
+<meta property="og:description" content="성탄·송구영신 말씀카드 20종 무료 선물. 말씀이 그림이 되고, 그림이 책이 되었습니다. 「보고 생각하며」 50쪽 무료 미리보기">
 <meta property="og:image" content="https://doumdol.com/assets/cover-01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -130,6 +130,56 @@
     .cover-frame{width:min(300px, 84%)}
     .hero-cta{flex-direction:column}
     .hero-cta .btn{width:100%}
+  }
+
+  /* ---------- 0. Christmas Gift Banner ---------- */
+  .gift-sec{border-top:0;padding:0 0 56px}
+  .gift-card{
+    position:relative;overflow:hidden;
+    display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;
+    padding:30px 34px;border-radius:10px;
+    background:
+      radial-gradient(110% 120% at 0% 0%, rgba(198,90,36,.12) 0%, rgba(198,90,36,0) 55%),
+      radial-gradient(110% 120% at 100% 100%, rgba(169,130,44,.18) 0%, rgba(169,130,44,0) 60%),
+      linear-gradient(135deg,#fffdf7 0%,#fbf1df 100%);
+    border:1px solid rgba(169,130,44,.45);
+    box-shadow:0 26px 60px -44px rgba(120,74,20,.55);
+  }
+  .gift-card::before{
+    content:"";position:absolute;inset:8px;border:1px solid rgba(169,130,44,.22);border-radius:6px;pointer-events:none;
+  }
+  .gift-visual{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .gift-visual img{
+    width:100%;border-radius:4px;background:#fff;
+    border:1px solid rgba(169,130,44,.35);
+    box-shadow:0 16px 32px -22px rgba(70,45,10,.6);
+  }
+  .gift-visual img:last-child{margin-top:24px}
+  .gift-copy{position:relative;z-index:1}
+  .gift-copy .eyebrow{margin-bottom:8px}
+  .gift-copy h2{
+    margin:0 0 10px;font-size:clamp(21px,2.7vw,29px);font-weight:900;
+    letter-spacing:-.03em;line-height:1.28;color:#7a2e12;
+  }
+  .gift-copy h2 span{display:block;color:var(--ink);font-size:.92em;margin-top:2px}
+  .gift-copy p.gift-desc{margin:0 0 18px;color:#4a4440;font-size:14.5px;line-height:1.72;max-width:560px}
+  .gift-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+  .gift-cta .btn{padding:13px 24px;font-size:15px;border-radius:6px}
+  .gift-btn{box-shadow:0 12px 26px -12px rgba(198,90,36,.75)}
+  .gift-meta{margin:0;font-size:12.5px;color:#6b6156}
+  .gift-previews{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .gift-previews a{
+    display:block;padding:4px;background:#fff;border:1px solid var(--line);border-radius:4px;
+    transition:border-color .18s, transform .18s;
+  }
+  .gift-previews a:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .gift-previews img{width:74px;border-radius:2px}
+  .gift-previews span{font-size:12px;color:var(--soft);line-height:1.5;margin-left:4px}
+  @media (max-width:860px){
+    .gift-sec{padding:0 0 44px}
+    .gift-card{grid-template-columns:1fr;gap:20px;padding:22px 20px}
+    .gift-visual{max-width:300px;margin:0 auto;width:100%}
+    .gift-cta .btn{width:100%}
   }
 
   /* ---------- 2. 01 E-Books (3단 카드 + 표지 갤러리) ---------- */
@@ -388,6 +438,7 @@
       <span class="brand-en">STONE OF HELP</span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
+      <a href="#gift" style="color:var(--orange);font-weight:700">🎄 무료 선물</a>
       <a href="#books">전자책</a>
       <a href="#cards">말씀카드</a>
       <a href="#sample">50쪽 미리보기</a>
@@ -417,6 +468,35 @@
           <div class="cover-frame">
             <img src="assets/hero-temple.jpg" alt="성전 휘장과 말씀 아트 — 도움의 돌">
             <p class="cover-cap">STONE OF HELP · 마태복음 27:50–51</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0. Christmas & New Year Free Gift -->
+  <section id="gift" class="gift-sec">
+    <div class="wrap">
+      <div class="gift-card">
+        <div class="gift-visual" aria-label="성탄·송구영신 말씀카드 대표 이미지">
+          <img src="assets/christmas-card-01.jpg" alt="가장 낮은 자리에 오신 빛 — 성탄 말씀카드">
+          <img src="assets/christmas-card-11.jpg" alt="은혜가 넘치는 새해 되세요 — 송구영신 말씀카드">
+        </div>
+        <div class="gift-copy">
+          <p class="eyebrow">Christmas &amp; New Year Gift</p>
+          <h2>🎄 2026 크리스마스 · 연말 무료 선물<span>성탄·송구영신 말씀카드 20종</span></h2>
+          <p class="gift-desc">
+            올 한 해 함께해 주신 모든 분들께 감사의 마음을 담아, 성탄과 새해를 위한 말씀 축복카드 20종을 무료 선물로 준비했습니다.
+            고화질 PNG 20장을 내려받아 가족·지인분들께 따뜻한 안부로 나누어 보세요.
+          </p>
+          <div class="gift-cta">
+            <a class="btn btn-orange gift-btn" href="./download/stone-of-help-christmas-20.zip" download="도움의돌_성탄송구영신_축복카드_20종.zip">🎁 무료 선물 받기 (20종 ZIP)</a>
+          </div>
+          <p class="gift-meta">ZIP 23.7MB · 1080×1350 고화질 PNG 20장 + 이용 안내 · 성탄 10종 · 송구영신 10종</p>
+          <div class="gift-previews">
+            <a href="assets/christmas-preview-1.jpg" target="_blank" rel="noopener" aria-label="20종 미리보기 1/2 크게 보기"><img src="assets/christmas-preview-1.jpg" alt="성탄·송구영신 축복카드 20종 미리보기 1/2"></a>
+            <a href="assets/christmas-preview-2.jpg" target="_blank" rel="noopener" aria-label="20종 미리보기 2/2 크게 보기"><img src="assets/christmas-preview-2.jpg" alt="성탄·송구영신 축복카드 20종 미리보기 2/2"></a>
+            <span>20종 전체 미리보기<br>눌러서 크게 보기</span>
           </div>
         </div>
       </div>
