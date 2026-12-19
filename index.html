@@ -235,7 +235,7 @@
   @media (max-width:420px){ .seal-parts{grid-template-columns:1fr} }
 
   /* ---------- 0. Christmas Gift Banner ---------- */
-  .gift-sec{border-top:0;padding:0 0 56px}
+  .gift-sec{border-top:0;padding:0 0 56px;scroll-margin-top:76px}
   .gift-card{
     position:relative;overflow:hidden;
     display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;
@@ -1091,6 +1091,55 @@
     }
     bar.classList.add('show');
   }
+})();
+</script>
+
+<script>
+/* 해시 직통 이동 보정 — #sample · #gift · #seal (이미지 로딩·인앱 브라우저 지연에도 정확히 이동) */
+(function(){
+  var HASH_IDS=['sample','gift','seal'];
+  var target=null, userMoved=false;
+  function topOffset(){
+    var tb=document.querySelector('.topbar');
+    var bar=document.getElementById('inappBar');
+    var h=tb?tb.offsetHeight:64;
+    if(bar&&bar.classList.contains('show')&&bar.offsetHeight>h) h=bar.offsetHeight;
+    return h+12;
+  }
+  function jump(){
+    if(!target||userMoved) return;
+    var el=document.getElementById(target);
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-topOffset();
+    if(y<0) y=0;
+    var root=document.documentElement;
+    var prev=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    try{ window.scrollTo(0,y); }catch(e){ el.scrollIntoView(); }
+    root.style.scrollBehavior=prev;
+  }
+  function init(){
+    var id=(location.hash||'').replace(/^#/,'').toLowerCase();
+    if(HASH_IDS.indexOf(id)<0) return;
+    target=id;
+    jump();
+    ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){
+      window.addEventListener(ev,function(){ userMoved=true; },{passive:true,once:true});
+    });
+    window.addEventListener('load',jump);
+    if(document.fonts&&document.fonts.ready&&typeof document.fonts.ready.then==='function'){ document.fonts.ready.then(jump); }
+    Array.prototype.forEach.call(document.images,function(img){
+      if(!img.complete){ img.addEventListener('load',jump); img.addEventListener('error',jump); }
+    });
+    setTimeout(jump,250); setTimeout(jump,700); setTimeout(jump,1500);
+    window.addEventListener('hashchange',function(){
+      var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+      if(HASH_IDS.indexOf(h)<0) return;
+      target=h; userMoved=false; jump();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 </body>
